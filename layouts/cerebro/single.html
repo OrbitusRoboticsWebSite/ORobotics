@@ -8,9 +8,10 @@
       <p class="product-detail__eyebrow"><span>01</span> macOS · perception · intelligence</p>
       <h1>Cerebro</h1>
       <p class="product-detail__statement">The nervous system<br>behind a real robot.</p>
-      <p class="product-detail__lede">Cerebro is R.O.B.'s always-on Mac brain and engineering console: three independently selected camera roles, private Swift MLX intelligence, consent-based face recall, optional Gemini Live conversation, visually authorized person following, authenticated remote operations, measured arm motion, and supervised show startup.</p>
+      <p class="product-detail__lede">Cerebro is R.O.B.'s always-on Mac brain and engineering console: three independently selected camera roles, private Swift MLX intelligence, consent-based face recall, an operator Copilot in the development build, visually authorized person following, authenticated remote operations, measured arm motion, and supervised show startup.</p>
       <div class="product-detail__actions">
         <a class="product-detail__primary" href="https://github.com/RudyAramayo/Cerebro" target="_blank" rel="noopener noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
+        <a href="#chatgpt-copilot">Use ChatGPT Copilot <span aria-hidden="true">↓</span></a>
         <a href="#cerebro-perception">Tour every subsystem <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -35,17 +36,26 @@
     <div><strong>TLS 1.3</strong><span>Pinned controller and video links</span></div>
   </section>
 
+  <section id="chatgpt-copilot" class="product-chapter cerebro-copilot-guide" aria-labelledby="copilot-guide-title">
+    <link rel="stylesheet" href="{{ "guides/cerebro-copilot/guide.css" | relURL }}">
+    <header class="product-chapter__intro">
+      <p class="product-detail__eyebrow">Development build · Operator guide · November 30, 2026</p>
+      <h2 id="copilot-guide-title">Use ChatGPT Copilot</h2>
+    </header>
+    {{ .Content }}
+  </section>
+
   <section id="cerebro-perception" class="product-chapter product-chapter--split">
     <div class="product-chapter__intro">
       <p class="product-detail__eyebrow"><span>01</span> Perception fabric</p>
       <h2>See in color, depth, stereo, and 360°.</h2>
-      <p>Cerebro treats perception as a supervised, backpressure-aware service—not a camera window. Each generation of synchronized frames can feed Apple Vision, local MLX, Gemini sampling, calibration, remote video, show context, SceneKit diagnostics, and hologram export without allowing slow consumers to pile up behind live capture.</p>
+      <p>Cerebro treats perception as a supervised, backpressure-aware service—not a camera window. Each generation of synchronized frames can feed Apple Vision, local MLX, calibration, remote video, show context, SceneKit diagnostics, and hologram export without allowing slow consumers to pile up behind live capture.</p>
     </div>
     <div class="camera-stack" aria-label="Cerebro camera processing architecture">
       <div class="camera-stack__source"><span>OAK / DEPTHAI 3.8</span><b>RGB + depth + stereo</b><small>640×400 · 30 FPS · 20 ms synchronization</small></div>
       <div class="camera-stack__bus"><span>CameraFrameSet</span><i></i></div>
       <div class="camera-stack__outputs">
-        <span>APPLE VISION</span><span>SWIFT MLX VLM</span><span>GEMINI LIVE</span><span>H.264 VIDEO</span><span>HOLOGRAM</span><span>SCENE SNAPSHOT</span>
+        <span>APPLE VISION</span><span>SWIFT MLX VLM</span><span>H.264 VIDEO</span><span>HOLOGRAM</span><span>SCENE SNAPSHOT</span>
       </div>
     </div>
   </section>
@@ -87,7 +97,7 @@
     <div class="product-chapter__intro">
       <p class="product-detail__eyebrow"><span>02</span> Hybrid intelligence</p>
       <h2>Private on the Mac.<br>Live when the moment needs more.</h2>
-      <p>Operators can choose a real in-process Swift MLX stack, an isolated loopback llama.cpp server, or Gemini Live. All three sit outside deterministic motor control. Their output must cross strict schemas, timeouts, authorization, and human-visible state before it can influence the physical machine.</p>
+      <p>Cerebro uses local models for perception and background dialogue. In the development build, operators can send requests to Astra through a ChatGPT account signed in to Codex. Cerebro checks the requested action, the state of the robot and its existing authorization before dispatch.</p>
     </div>
 
     <div class="ai-lanes">
@@ -103,22 +113,22 @@
         <ul><li>Schema-validated local stage plans; attempted model tool calls throw</li><li>Per-source sampled VLM frames with only one inference in flight</li><li>Fresh, high-confidence stage observations only; explicitly uncertain and non-executable</li><li>Process-local semantic memory capped at 200 entries with cosine retrieval</li><li>Live load/generation latency, tokens/sec, frame count, download, and Metal memory telemetry</li></ul>
       </article>
       <article class="ai-lane ai-lane--gemini">
-        <div class="ai-lane__top"><span>OPTIONAL / MULTIMODAL</span><b>Gemini Live</b><i>Realtime</i></div>
-        <h3>Camera, microphone, dialogue, and supervised tools.</h3>
-        <p>The default Robotics streaming model receives independently enabled audio and sampled video, supports response text or audio, maintains resumable WebSocket sessions, and can optionally use server-side Google Search.</p>
+        <div class="ai-lane__top"><span>DEVELOPMENT BUILD</span><b>ChatGPT Copilot</b><i>Astra</i></div>
+        <h3>Ask about the robot. Inspect the action.</h3>
+        <p>Open the Copilot window, describe your intent in your own words and read the reply. Start with a capability check to learn which actions the current robot session can admit.</p>
         <dl>
-          <div><dt>Microphone</dt><dd>Mono PCM16 · 16 kHz</dd></div>
-          <div><dt>Camera</dt><dd>JPEG · ≤1 FPS · ≤768 px</dd></div>
-          <div><dt>Deadlines</dt><dd>15 sec start · 120 sec turn</dd></div>
+          <div><dt>Account</dt><dd>ChatGPT sign-in through local Codex</dd></div>
+          <div><dt>Model</dt><dd>GPT-6.2 Astra</dd></div>
+          <div><dt>Robot access</dt><dd>Named Cerebro actions</dd></div>
         </dl>
-        <ul><li>Raw mic, sampled camera, connection, Search, and response mode are separate switches</li><li>Jittered reconnect, sliding-window compression, session resumption, barge-in, input/output transcription</li><li>Bounded high-level tools: look, gesture, request pick, relative navigation, and priority stop</li><li>Idempotent tool ledger and fresh-controller approval gate</li><li>Diagnostics retain counters and redacted state—not media, transcripts, credentials, tool arguments, or raw responses</li></ul>
+        <p><a href="#chatgpt-copilot"><u>Open the illustrated operator guide</u></a></p>
       </article>
     </div>
 
     <div class="ai-support-grid">
       <article><span>LOCAL ALTERNATIVE</span><h3>Loopback llama.cpp</h3><p>A second local provider can run out of process for crash isolation. Cerebro accepts literal-loopback endpoints only, rejects redirects and non-loopback final URLs, bounds health and response bodies, supports cancellation, and applies the same five-key dialogue schema and fallbacks as MLX.</p></article>
       <article><span>APPLE-NATIVE REASONING</span><h3>Foundation Models</h3><p>On macOS 26 where Apple Intelligence is available, a structured scene interpreter can answer, clarify, describe, suggest navigation, inspect, stop, or choose no action. It has no motor or servo tool; navigation and inspection remain suggestions requiring human confirmation.</p></article>
-      <article><span>VOICE PIPELINE</span><h3>Listen locally. Speak naturally.</h3><p>One audio-engine tap serves on-device Apple Speech and optional Gemini raw audio. Local recognition requires on-device processing, supports partial results and English/Japanese output, and pauses while R.O.B. speaks to avoid feedback. Conversation history stays local, capped at 300 messages and seven days.</p></article>
+      <article><span>VOICE PIPELINE</span><h3>Listen locally. Speak naturally.</h3><p>Apple Speech recognizes operator speech on the Mac and pauses while R.O.B. speaks to avoid feedback. Addressed command text can be sent to Astra. The development build retires both Gemini Live and OpenAI Realtime.</p></article>
     </div>
   </section>
 
@@ -181,7 +191,7 @@
     </div>
     <div class="amber-detail">
       <div><span>2 × 7</span><b>Measured arm joints</b></div>
-      <p>Short-lived Gemini or controller authority can be granted for named gestures or independent left/right Vision control, but every command still requires a healthy tunnel, fresh telemetry, position mode, bounded steps and speeds, acknowledged commands, and a calibrated executor. Protocol v2 supports measured seven-joint targets, concurrent per-arm authority, and priority holds; revocation, timeout, disconnect, stale feedback, or cancellation holds and locally disarms both arms.</p>
+      <p>Short-lived robot authority can be granted for named gestures or independent left/right Vision control, but every command still requires a healthy tunnel, fresh telemetry, position mode, bounded steps and speeds, acknowledged commands, and a calibrated executor. Protocol v2 supports measured seven-joint targets, concurrent per-arm authority, and priority holds; revocation, timeout, disconnect, stale feedback, or cancellation holds and locally disarms both arms.</p>
     </div>
   </section>
 
@@ -194,8 +204,8 @@
     <div class="show-timeline">
       <article><span>01</span><h3>Validate</h3><p>Strict v1 JSON, 256 KiB, 256 cues, four-hour ceiling, unknown fields rejected.</p></article>
       <article><span>02</span><h3>Direct locally</h3><p>Swift MLX or llama.cpp chooses only an allow-listed beat and delivery, plus a short offline line.</p></article>
-      <article><span>03</span><h3>Adapt live</h3><p>Cerebro writes the trusted Gemini brief and can add current camera/audio awareness.</p></article>
-      <article><span>04</span><h3>Fall back</h3><p>Gemini line → validated local line → mandatory authored line, all within the cue deadline.</p></article>
+      <article><span>03</span><h3>Adapt live</h3><p>Cerebro uses the local stage director and available scene context.</p></article>
+      <article><span>04</span><h3>Fall back</h3><p>The runner can speak a validated local line or the authored line within the cue deadline.</p></article>
       <article><span>05</span><h3>Stop cleanly</h3><p>Cancellation, timeout, spoken stop, and priority model stop close the active lane without waiting behind ordinary work.</p></article>
     </div>
     <div class="show-library" aria-label="Bundled Cerebro shows">
@@ -233,7 +243,7 @@
 
   <section class="truth-matrix" aria-labelledby="cerebro-status-title">
     <div><p class="product-detail__eyebrow">Implementation status</p><h2 id="cerebro-status-title">Built, bounded, and explicit about the frontier.</h2></div>
-    <article class="truth-matrix__ready"><span>IMPLEMENTED</span><p>OAK RGB-D + stereo; independent face, belly, and Insta360 feeds; Apple Vision overlays; private Swift MLX LLM/VLM/embeddings; Gemini Live; encrypted consent-based face identity; visually authorized follow mode; RPLidar autonomy; authenticated desktop and terminal access; base/servo/Tic I/O; protocol-v2 measured Amber control; supervised live startup; stage runner; diagnostics; holograms.</p></article>
+    <article class="truth-matrix__ready"><span>IMPLEMENTED</span><p>OAK RGB-D + stereo; independent face, belly, and Insta360 feeds; Apple Vision overlays; private Swift MLX LLM/VLM/embeddings; development ChatGPT Copilot; encrypted consent-based face identity; visually authorized follow mode; RPLidar autonomy; authenticated desktop and terminal access; base/servo/Tic I/O; protocol-v2 measured Amber control; supervised live startup; stage runner; diagnostics; holograms.</p></article>
     <article class="truth-matrix__preview"><span>SUPERVISED / CALIBRATION-GATED</span><p>Live Amber startup and Vision arm motion require fresh measured telemetry, verified position mode, current commissioned references, bounded targets, a clear workspace, and an operator with the physical E-stop ready. The monitorless startup path consumes one fresh authenticated approval and never turns model output into joint values.</p></article>
     <article class="truth-matrix__lab"><span>LEGACY / LAB</span><p>Kinect/NiTE/PCL, RealSense, ReSpeaker task controllers, Leap, and historical RTSP sources remain in the codebase but are not presented as supported production sensors. Face identity is local personalization, not authorization; depth/liveness remains a future strengthening signal.</p></article>
   </section>

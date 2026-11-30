@@ -1,0 +1,44 @@
+.cerebro-copilot-guide {
+  scroll-margin-top: 8rem;
+}
+.cerebro-copilot-guide > p, .cerebro-copilot-guide > h3,
+.cerebro-copilot-guide ol, .cerebro-copilot-guide figure {
+  max-width: 54rem;
+}
+.cerebro-copilot-guide > p, .cerebro-copilot-guide li, .cerebro-copilot-guide figcaption {
+  color: #bdd0cc;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.cerebro-copilot-guide > p {
+  margin: .6rem 0 1.25rem;
+}
+.cerebro-copilot-guide h3 {
+  margin: 2.5rem 0 .65rem;
+  color: white;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.cerebro-copilot-guide figure {
+  width: min(100%, 41.25rem);
+  margin: 1.25rem 0 2rem;
+}
+.cerebro-copilot-guide figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #50605f;
+  border-radius: .65rem;
+}
+.cerebro-copilot-guide figure a {
+  display: block;
+}
+.cerebro-copilot-guide figcaption {
+  margin-top: .45rem;
+  font-size: .9rem;
+}
+.cerebro-copilot-guide p a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
