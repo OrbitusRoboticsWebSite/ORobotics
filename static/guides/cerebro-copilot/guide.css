@@ -13,6 +13,19 @@
 .cerebro-copilot-guide > p {
   margin: .6rem 0 1.25rem;
 }
+.cerebro-copilot-guide ol {
+  list-style: decimal outside;
+  padding-left: 1.65rem;
+}
+.cerebro-copilot-guide li + li {
+  margin-top: .55rem;
+}
+.cerebro-copilot-guide h4 {
+  margin: 1.5rem 0 .5rem;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
 .cerebro-copilot-guide h3 {
   margin: 2.5rem 0 .65rem;
   color: white;
