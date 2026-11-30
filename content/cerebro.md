@@ -19,7 +19,7 @@ Choose **Window → ChatGPT Copilot** in Cerebro. You can also choose **Cerebro 
 
 ### 2. Send a command
 
-Type **Which robot actions are available right now? Check status only.** in **Command**, then choose **Send to Astra** or press **Command-Return**. Your command leaves the Mac for the ChatGPT account used by Codex. Astra can ask Cerebro for current capabilities and use the result in its reply. A follow-up can refer to an earlier turn.
+Type **Which robot actions are available right now? Check status only.** in **Command**, then choose **Send to Astra** or press **Command-Return**. Your command leaves the Mac for the ChatGPT account used by Codex. Astra can ask Cerebro for current capabilities and use the result in its reply. A follow-up can refer to an earlier turn. Codex may also supply the user-wide instructions configured for that macOS account. Review those instructions for private material before using this connection.
 
 {{< figure src="/guides/cerebro-copilot/command.webp" link="/guides/cerebro-copilot/command.webp" alt="The Copilot window contains a typed status question, camera control and Send to Astra button." caption="The first example asks for a status check and keeps the camera off." >}}
 
