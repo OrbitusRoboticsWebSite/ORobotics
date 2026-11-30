@@ -7,7 +7,9 @@
   {{- $description = . -}}
 {{- end -}}
 {{- $socialImage := .Site.Params.og_image | absURL -}}
-{{- with .Params.featured_image -}}
+{{- with .Params.social_image -}}
+  {{- $socialImage = . | absURL -}}
+{{- else with .Params.featured_image -}}
   {{- with resources.Get . -}}
     {{- $socialResource := .Fill "1200x630 webp q82" -}}
     {{- $socialImage = $socialResource.RelPermalink | absURL -}}

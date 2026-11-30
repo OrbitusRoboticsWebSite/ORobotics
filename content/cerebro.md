@@ -4,7 +4,7 @@ url: "/products/cerebro/"
 type: "cerebro"
 draft: false
 description: "Use the ChatGPT Copilot in the Cerebro development build. Follow the illustrated macOS guide to Astra, supported robot actions, measured arm control and supervised operation."
-featured_image: "images/products/cerebro-console.webp"
+social_image: "images/products/cerebro-console.webp"
 ---
 
 Send a command in Cerebro and read Astra’s reply in the same window. The development build uses GPT-6.2 Astra through a local Codex installation signed in to ChatGPT. Gemini Live and OpenAI Realtime are disabled, including configurations migrated from earlier builds.
@@ -25,7 +25,7 @@ Type **Which robot actions are available right now? Check status only.** in **Co
 
 ### 3. Use the result to choose an action
 
-Read the transcript for the native result. For a can on the table, start with “Search the left workspace for a can.” The search can move the neck. Request recycling only when the orange bucket is the intended destination. A right-arm pickup ending in a short verification lift and hold requires an already authorized right-can campaign and empty jaws. For an object already aligned between the jaws, identify it explicitly in the grasp request.
+Read the native tool name and status before the model reply in the transcript. For example, **Arm routine · blocked** means Cerebro declined the request. For a can on the table, start with “Search the left workspace for a can.” The search can move the neck. Request recycling only when the orange bucket is the intended destination. A right-arm pickup ending in a short verification lift and hold requires an already authorized right-can campaign and empty jaws. For an object already aligned between the jaws, identify it explicitly in the grasp request.
 
 A front-camera still can help Astra understand what “this” refers to. Check **Include Front Camera** for that turn before sending. The still goes to the signed-in model with the command. If fresh imagery is unavailable, check the camera or resend with the camera option off. The checkbox resets after the send.
 
