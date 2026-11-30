@@ -29,9 +29,9 @@ Read the native tool name and status before the model reply in the transcript. F
 
 A front-camera still can help Astra understand what “this” refers to. Check **Include Front Camera** for that turn before sending. The still goes to the signed-in model with the command. If fresh imagery is unavailable, check the camera or resend with the camera option off. The checkbox resets after the send.
 
-{{< figure src="/guides/cerebro-copilot/response.webp" link="/guides/cerebro-copilot/response.webp" alt="A status-only demonstration exchange appears in the Copilot transcript." caption="This reply comes from a synthetic status fixture. A real robot session supplies its own tool results." >}}
+{{< figure src="/guides/cerebro-copilot/response.webp" link="/guides/cerebro-copilot/response.webp" alt="The transcript shows the Cerebro status Robot capabilities · unavailable, followed by the synthetic Copilot reply." caption="This reply comes from a synthetic status fixture. A real robot session supplies its own tool results." >}}
 
-A camera still identifies a possible object. Physical reachability, clearance and grasp need current evidence. Cerebro checks current sensing, controller ownership, position and approval requirements for the chosen routine. Astra receives a summary of the native operation’s status and available evidence flags. Reported acceptance begins a request. A successful physical pickup needs evidence that the object followed the gripper. A complete pour additionally needs evidence of the container’s position and actual liquid transfer.
+A camera still identifies a possible object. Physical reachability, clearance and grasp need current evidence. Cerebro checks current sensing, controller ownership, position and approval requirements for the chosen routine. Astra receives the native status and available evidence. A workspace search can report which targets were seen or localized, candidate counts and whether the observations included depth. These results help Astra decide whether a new observation is needed. Reported acceptance begins a request. A successful physical pickup needs evidence that the object followed the gripper. A complete pour additionally needs evidence of the container’s position and actual liquid transfer.
 
 Ask “Preview the can pour” for a ghost rehearsal using the saved example scene. This computes an offline modeled trajectory. Physical pouring still requires a separate commissioned workflow. When an operator has already authorized a social-roam session, the Copilot can report its status, pause or resume it, or request a bounded left or right turn. Base travel to an arbitrary location is outside these Copilot operations.
 
@@ -59,7 +59,9 @@ In the main robot window, **Send to ROB** also submits an operator message. Addr
 
 ### Development verification
 
-In a two-turn test with a real signed-in Astra session and simulated robot tools, the first pickup request returned a moved can and no grasp. After the operator changed the instruction, Astra requested a new workspace search. The fixture returned one unverified candidate. Physical pickup, base motion and liquid transfer require separate hardware verification.
+On November 30, the signed development build was installed on the robot Mac and restarted under supervision. A status-only request in **Window → ChatGPT Copilot** with **Include Front Camera** off displayed **Robot capabilities · idle**. Astra reported that the camera and arm gateway were unavailable. The local robot service reported an inactive mission and no motion in progress.
+
+In a separate two-turn test with a real signed-in Astra session and simulated robot tools, the first pickup request returned a moved can and no grasp. After the operator changed the instruction, Astra requested a new workspace search. The fixture returned one unverified candidate. Physical pickup, base motion and liquid transfer require separate hardware verification.
 
 ### Screenshot provenance
 
