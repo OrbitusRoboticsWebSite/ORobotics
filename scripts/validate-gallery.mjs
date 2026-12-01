@@ -926,20 +926,24 @@ async function main() {
 
   const publicFiles = await walk(publicRoot, "published site");
   let publicBytes = 0;
+  let libertyGuideBytes = 0;
+  const libertyGuideRoot = path.join(publicRoot, "guides", "deus-ex-tribute") + path.sep;
   for (const publicFile of publicFiles) {
     const details = await stat(publicFile);
     publicBytes += details.size;
+    if (publicFile.startsWith(libertyGuideRoot)) libertyGuideBytes += details.size;
     const extension = path.extname(publicFile).toLowerCase();
     expect(extension !== ".heic", `Published HEIC original: ${path.relative(publicRoot, publicFile)}`);
     expect(extension !== ".mov", `Published MOV original: ${path.relative(publicRoot, publicFile)}`);
   }
+  expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.
     // Preserve prior releases, including signed bridge aliases and both illustrated Viper manual editions.
     // Includes the 42-second Droid Arena movie, editable presentation and standalone music sample.
     // The annual picker shell and its illustrated guide add up to 224 KiB. Photo editions stay in CloudKit.
-    publicBytes <= (505 * 1024 + 224) * 1024,
-    `Published site exceeds 505 MiB + 224 KiB: ${(publicBytes / 1024 / 1024).toFixed(1)} MiB`,
+    publicBytes - libertyGuideBytes <= (505 * 1024 + 224) * 1024,
+    `Published site excluding Liberty Island guide exceeds 505 MiB + 224 KiB: ${((publicBytes - libertyGuideBytes) / 1024 / 1024).toFixed(1)} MiB`,
   );
 
   const htmlFiles = publicFiles.filter((file) => path.extname(file).toLowerCase() === ".html");
