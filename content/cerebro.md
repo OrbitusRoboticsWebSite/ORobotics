@@ -93,7 +93,7 @@ In the main robot window, **Send to ROB** also submits an operator message. Addr
 
 ### Development verification
 
-The November 30 wake-and-pan development build was installed and restarted on the robot Mac. Its code signature verified and the installed library and bundled steering profile matched the validated build. Physical head motion, person tracking and spoken operation over motor noise still need observation.
+The November 30 wake-and-pan development build was installed and restarted on the robot Mac. Its code signature verified and the installed library and bundled steering profile matched the validated build. With the robot idle in the workshop, a loudspeaker played “Hey Rob,” then a separate question about the previous discussion. The installed app’s microphone received the follow-up without a second wake phrase. Astra answered about the earlier camera conversation. Human speech over motor noise, physical head motion and person tracking still need observation.
 
 On-device Apple Speech recognized “Hey Rob,” a one-sentence camera request and “stop listening” from streamed synthetic audio. In a separate test, real signed-in Astra recalled a synthetic name after reconnection. When asked to turn the camera left and right, Astra checked the native pan status and requested the left-right sweep. Isolated fixture tools declined the sweep and sent no hardware output.
 
