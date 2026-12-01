@@ -31,7 +31,7 @@ December 1, 2026 · macOS local development build · Version 0.1.0
 
 ## Reach the commander and return to HQ
 
-1. Walk to the **North Dock** and speak to **Harley Filben** to get the key to the statue entrance. Face the entrance doors and press **E** to open them.
+1. Walk to the **North Dock** and speak to **Harley Filben** to get the key to the statue entrance. On the way, count the shots if an NSF guard fires a pistol at you. After six rounds, that guard pauses for about 2.8 seconds to reload. At the statue, face the entrance doors and press **E** to open them.
 2. Climb the stairs inside the statue. When you reach the ladder, face it and hold **W** to climb. At the top, speak to the **NSF commander** to take his surrender.
 3. Open **Inventory**, then select **Goals/Notes**. When the statue objective is crossed out and **Return to UNATCO HQ and report to Manderley** appears, descend the statue and head for UNATCO HQ. Walk through the blast doors and follow the tunnel underground to enter headquarters.
 
