@@ -232,7 +232,7 @@
     <div class="ops-grid">
       <article><b>Single owner</b><p>An atomic per-user process lock prevents an installed copy and an Xcode copy from initializing the same hardware or listeners.</p></article>
       <article><b>Supervised restart</b><p>A LaunchAgent restarts a crash in two seconds, opens its circuit after ten consecutive failures, and resets the count after five healthy minutes.</p></article>
-      <article><b>Wake recovery</b><p>macOS wake immediately triggers camera, dependency, Lidar, and Insta360 health passes.</p></article>
+      <article><b>Wake recovery</b><p>After macOS wakes, health checks respect camera suspension and the selected RPLidar helper policy. The local microphone can resume conversation while cameras stay off.</p></article>
       <article><b>Managed Python</b><p>Choose Python 3.9+, autodetect, select venv/Conda, or create an app-owned environment; package installation happens only after operator action.</p></article>
       <article><b>Dependency preflight</b><p>Every compiled subprocess path must be absolute, present, executable, and not a directory immediately before launch.</p></article>
       <article><b>Least privilege</b><p>Package-manager workflows never ingest an administrator password; Keychain secrets never appear in diagnostics or process arguments.</p></article>
