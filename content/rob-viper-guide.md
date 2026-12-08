@@ -1,15 +1,15 @@
 ---
 title: "ROB Viper user manual and RedAgent inventory guide"
 url: "/products/rob-viper/guide/"
-description: "ROB Viper 0.8.1 (19): illustrated binary review, local discovery, AI planning and evidence-linked investigations, plus scanner and RedAgent inventory workflows."
+description: "ROB Viper 0.8.1 (19): illustrated binary review, investigations and RedAgent interface-bound path and passive Wi-Fi teardown evidence workflows."
 draft: false
 ---
 
-Updated November 19, 2026 for **ROB Viper 0.8.1 (19)**. The installed development build now includes binary review, local network discovery and investigation orchestration. The Viper app remains a **development preview; public production installer pending**.
+Updated December 7, 2026 for **ROB Viper 0.8.1 (19)**. The installed development build includes binary review, local network discovery and investigation orchestration. RedAgent development source now also includes an interface-bound macOS network-quality runner and passive saved-capture teardown assessment. These additions are **development-source workflows, not a public Viper or RedAgent release**. The Viper app remains a **development preview; public production installer pending**.
 
-[Start the new illustrated walkthrough](/products/rob-viper/investigations/) — fifteen workflows with fourteen new screenshots covering binary review, Codex sharing settings, device identity, scoped plans, concurrent workers, persistent graphs, citations, private exports, incomplete reports and recovery.
+[Start the illustrated walkthrough](/products/rob-viper/investigations/) — nineteen workflows with eighteen unique workflow screenshots covering binary review, Codex sharing settings, device identity, scoped plans, evidence recovery, bound path measurement and capture-scoped Wi-Fi teardown review.
 
-[Download the updated illustrated manual (51 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+[Download the updated 55-page illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
 
 The workflows below describe earlier scanner and inventory features. Use the current [RedAgent pilot](/r/#inventory) for its **Installed apps** workflow; Viper development features and RedAgent distribution are separate.
 
@@ -21,6 +21,28 @@ The workflows below describe earlier scanner and inventory features. Use the cur
 - **Platform CVE library:** Command-Shift-V opens macOS, Linux and Windows records. Select 7, 30 or 90 days of modified records, distribution/release groups, reported-version text, severity and source filters.
 - **Affected-product index:** search names, vendors, packages and aliases. Inspect reported ranges, mapped/unmapped coverage and original CVEs; export the selected scope or prepare a pinned RedAgent test.
 - **Public tests and patches:** browse supported files referenced by the CVE as text, view per-file diffs or a full source file at its referenced commit, and save a copy with source/time/hash evidence. Browsing executes no tests and applies no patches.
+- **One selected network path:** RedAgent can preview and run Apple `networkQuality` through one chosen macOS interface. It verifies that interface before and after traffic, checks any required local address for presence, and requires the returned interface name to match. `networkQuality` does not select or report the WAN source IP. Windows and Linux remain explicit unsupported-platform outcomes in this version.
+- **Passive teardown review:** RedAgent saved-capture analysis retains deauthentication and disassociation events plus capture coverage. Burst, multi-client, broadcast and PMF-inconsistency indicators require review; they never establish an attack, transmitter identity or physical location.
+
+## Measure one authorized network path
+
+1. In RedAgent, open **Network tests** and scroll to **Measure one selected network path**.
+2. Enter **Interface**, **Path label**, and—when known—**Required local address** and **Gateway IPv4**. The address field is a pre/post presence assertion, not a WAN source selector. Set **Maximum seconds** from 5 to 120 and choose a private **Evidence folder**.
+3. Choose **Preview path test**. In **Evidence & results**, verify **execution: Not executed**, the selected `-I` interface and the expected platform adapter before sending traffic.
+4. Choose **Run bound speed test** only on an authorized path. The run sends bounded upload and download traffic and can transfer hundreds of megabytes. A mismatched or unstable interface, or a missing required local address, fails closed.
+5. Read WAN throughput, latency, raw output and binding evidence together. A requested **LAN reflector IP** is retained as **adapter-unavailable** because controlled `iperf3` execution is not implemented in this version. Run that LAN test separately; a gateway ping is not LAN throughput.
+
+A completed WAN result cannot by itself separate the client link, mesh backhaul, router, ISP, test endpoint or transient congestion. It collects no 802.11 management frames and cannot establish deauthentication.
+
+## Review teardown evidence from a saved capture
+
+1. In **Wi-Fi audit**, select the intended access-point BSSID and choose **Analyze saved Wi-Fi capture…**.
+2. In **Evidence & results**, verify the capture hash, selected BSSID, observation span, management-frame count and channel/radiotap coverage before reading the event count.
+3. Review each retained deauthentication/disassociation event: subtype, reason, protected/retry state, sequence, addresses, timestamp and available RSSI/channel. Explicit retry copies remain visible but do not inflate unique-event windows.
+4. Treat a suspicious outcome as a triage signal only. Ten unique teardown frames in one second, three clients in five seconds, broadcast teardown, or PMF-required plus an explicitly unprotected teardown are review heuristics—not attack definitions or attribution.
+5. If the outcome is **visibility-not-established**, correct the capture adapter, monitor mode, BSSID, channel, duration or permissions and collect again. Repeat each mesh BSSID/channel separately and corroborate with synchronized router/client logs and preferably multiple receivers.
+
+A no-teardown-observed outcome is capture-scoped; MAC addresses and RSSI can be spoofed. Passive analysis cannot prove a physical transmitter or distinguish missing management frames from RF jamming. RedAgent performs no active deauthentication or jamming.
 
 ## Run the local inventory test
 

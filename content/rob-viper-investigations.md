@@ -1,7 +1,7 @@
 ---
-title: "ROB Viper: binary review and investigations walkthrough"
+title: "ROB Viper and RedAgent evidence walkthrough"
 url: "/products/rob-viper/investigations/"
 type: "viper-walkthrough"
-description: "Fifteen guided workflows with fourteen native UI screenshots: binary review, local discovery, Codex planning, workers, persistent graphs, citations and recovery."
+description: "Nineteen guided workflows with eighteen unique native UI screenshots: binary review, investigations, interface-bound path measurement and passive Wi-Fi teardown evidence."
 draft: false
 ---

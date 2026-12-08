@@ -942,8 +942,9 @@ async function main() {
     // Preserve prior releases, including signed bridge aliases and both illustrated Viper manual editions.
     // Includes the 42-second Droid Arena movie, editable presentation and standalone music sample.
     // The annual picker shell and its illustrated guide add up to 224 KiB. Photo editions stay in CloudKit.
-    publicBytes - libertyGuideBytes <= (505 * 1024 + 224) * 1024,
-    `Published site excluding Liberty Island guide exceeds 505 MiB + 224 KiB: ${((publicBytes - libertyGuideBytes) / 1024 / 1024).toFixed(1)} MiB`,
+    // The 55-page Viper manual revision and four full-resolution RedAgent workflow captures add about 2 MiB.
+    publicBytes - libertyGuideBytes <= (507 * 1024 + 384) * 1024,
+    `Published site excluding Liberty Island guide exceeds 507 MiB + 384 KiB: ${((publicBytes - libertyGuideBytes) / 1024 / 1024).toFixed(1)} MiB`,
   );
 
   const htmlFiles = publicFiles.filter((file) => path.extname(file).toLowerCase() === ".html");

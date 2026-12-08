@@ -1,8 +1,8 @@
 {
   "manual": "ROB Viper 0.8.1 (19)",
-  "edition_date": "2026-11-19",
-  "feature_source_commit": "821dda4",
-  "pages": 51,
+  "edition_date": "2026-12-07",
+  "feature_source_commit": "SignalAtlas 041182c; Viper 821dda4",
+  "pages": 55,
   "screenshots": [
     {
       "file": "27-binary-settings.png",
@@ -115,12 +115,44 @@
         730
       ],
       "sha256": "2820d8c83c4c2634038613f476876a40cbeb6fdabc0e31dbcd3f7fdf1d122eea"
+    },
+    {
+      "file": "41-redagent-quality-setup.png",
+      "pixels": [
+        1332,
+        1084
+      ],
+      "sha256": "29221fc8334fbf9764a5c9c8b5056b51eb0e5bb73d85a06d563d86b5c71ee462"
+    },
+    {
+      "file": "42-redagent-quality-preview.png",
+      "pixels": [
+        1288,
+        1040
+      ],
+      "sha256": "932f4a08a213f112176a579f4dea8b7041f16e9eb6a847abe3b0b68f8d5be30e"
+    },
+    {
+      "file": "43-redagent-teardown-suspicious.png",
+      "pixels": [
+        1288,
+        1040
+      ],
+      "sha256": "d198a4d8af08335a0a10104cd75e99c5cc0faa92e3a71861e3e5d009a17e2446"
+    },
+    {
+      "file": "44-redagent-teardown-visibility.png",
+      "pixels": [
+        1332,
+        1084
+      ],
+      "sha256": "18e6cd0ae2c933fa18acd40ad44cced4e0a3dd310faaff147abed11716f8d883"
     }
   ],
-  "capture_notes": "Native Viper UI, November 6 and 10, 2026; November 19 feature panels use clearly labeled synthetic fixtures rendered from production SwiftUI components. No live scan, model call or policy mutation was invoked for those captures. Legacy captures are historical examples; current tools and library captures are labeled. Selected scope uses harmless fixtures. Crops are labeled. No pixels were fabricated. Network records are historical, filtering remained OFF. No enforcement or schedule was enabled.",
-  "pdf_sha256": "437e6cd59befe21db5c4ee6493320d2a3a93d422911c66dabbab4282c8ef3b34",
+  "capture_notes": "Native Viper UI, November 6 and 10, 2026; November 19 Viper feature panels use clearly labeled synthetic fixtures rendered from production SwiftUI components. December 7 RedAgent screenshots show the actual native UI with documentation-only synthetic values and synthetic saved captures. No live scan, model call, policy mutation, WAN speed run or Wi-Fi transmission was invoked for those captures. Legacy captures are historical examples; current tools and library captures are labeled. Selected scope uses harmless fixtures. Crops are labeled. No pixels were fabricated. Network records are historical, filtering remained OFF. No enforcement or schedule was enabled.",
+  "pdf_sha256": "0714e360fbcf45a0aaddbb9adf4cd81415d472791bbdeb032df4cdbd9084f31c",
   "pdf_file": "ROB-Viper-User-Manual-0.8.1-build19.pdf",
-  "pdf_bytes": 4737929,
-  "pdf_image_count": 39,
-  "description": "Published new-feature screenshots; PDF includes 25 earlier historical images."
+  "pdf_bytes": 5809425,
+  "pdf_image_count": 43,
+  "description": "Published 18 guided-workflow screenshots; PDF includes 25 earlier historical images."
 }

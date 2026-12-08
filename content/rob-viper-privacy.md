@@ -39,6 +39,16 @@ The CVE library retrieves public records from NVD and official CVE publisher dat
 
 Prepare RedAgent test exports a local plan, a SHA-256-pinned application index and instructions. Preparation does not inspect a host. A compatible RedAgent collector runs locally on the explicitly named computer and retains installed metadata, candidate CVEs, coverage gaps and integrity receipts in a private case folder. It does not upload that inventory, execute inventoried apps, run CVE tests or deploy patches. Software names, versions, hostnames and paths may be sensitive; review exports before sharing. A name match needs product/version review, and No index match is not a safety verdict.
 
+## RedAgent network-quality and Wi-Fi evidence
+
+The December 7 RedAgent development source adds an interface-bound adapter for Apple’s bundled macOS `networkQuality` command. Preview sends no traffic. An explicitly started run sends bounded upload and download traffic through the selected interface and can transfer hundreds of megabytes. The measurement endpoint sees the resulting connection and source address under its own service behavior. RedAgent retains the exact command, executable hash, raw output, selected interface, any required-local-address presence assertions, pre/post interface and default-route snapshots, and any requested source-bound gateway latency in the private case. `networkQuality` does not select or report the WAN source IP. These records can reveal local interface names, addresses, routes, network labels and gateway information; review them before sharing.
+
+The adapter fails closed when the selected interface is inactive or changes during measurement, a required local address is absent before or after the run, or the returned interface name does not match. Windows and Linux have no verified bound adapter in this version and retain an unsupported-platform result. A selected LAN reflector is recorded but reported **adapter-unavailable** because controlled `iperf3` execution is not implemented. RedAgent does not silently substitute gateway latency for LAN throughput. A completed WAN measurement does not prove physical-link health or identify a mesh, router, ISP or attacker cause.
+
+Saved Wi-Fi capture analysis runs locally through a separately installed TShark and retains the source capture, hashes, decoded records and assessment. Captures can contain SSIDs, BSSIDs, client MAC addresses, timestamps, channel/frequency, signal levels, security advertisements and management events; keep the evidence folder private. The analyzer records deauthentication and disassociation events and capture coverage. Review thresholds are triage heuristics, not attack definitions. Every outcome leaves attack attribution **Not established**. No active deauthentication or RF jamming is transmitted by this workflow.
+
+Monitor-mode hardware, the correct BSSID/channel, permissions and observation time determine visibility. An ordinary Ethernet or joined-IP capture can omit 802.11 management frames. `visibility-not-established` and no observed teardown cannot establish absence. MAC addresses and RSSI can be spoofed; one receiver cannot prove transmitter identity or location or distinguish incomplete visibility from RF jamming. Corroborate with synchronized router/client logs and, where possible, multiple passive receivers.
+
 ## Binary review and investigation planning
 
 The November 19 development feature guide distinguishes two optional Codex uses. **Binary review** sends bounded signature, string, scanner and disassembly excerpts to OpenAI through the existing Codex login. Excerpts can include proprietary code or embedded data; the full binary stays local. The review is advisory and cannot grant execution trust or alter policy. Automatic review queues authenticated Deny/Would deny execution decisions; it is not universal inspection of every launch. Audit still permits execution. The background agent needs access and a recent heartbeat; missing, stale or dropped events remain coverage gaps.
@@ -51,4 +61,4 @@ Investigation plans, journals, graphs and source evidence persist privately on t
 
 [Guided screenshots and sharing controls](/products/rob-viper/investigations/).
 
-Last updated November 19, 2026.
+Last updated December 7, 2026.
