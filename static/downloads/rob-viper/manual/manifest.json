@@ -2,7 +2,7 @@
   "manual": "ROB Viper 0.8.1 (19)",
   "edition_date": "2026-12-07",
   "feature_source_commit": "SignalAtlas 041182c; Viper 821dda4",
-  "pages": 55,
+  "pages": 56,
   "screenshots": [
     {
       "file": "27-binary-settings.png",
@@ -150,9 +150,9 @@
     }
   ],
   "capture_notes": "Native Viper UI, November 6 and 10, 2026; November 19 Viper feature panels use clearly labeled synthetic fixtures rendered from production SwiftUI components. December 7 RedAgent screenshots show the actual native UI with documentation-only synthetic values and synthetic saved captures. No live scan, model call, policy mutation, WAN speed run or Wi-Fi transmission was invoked for those captures. Legacy captures are historical examples; current tools and library captures are labeled. Selected scope uses harmless fixtures. Crops are labeled. No pixels were fabricated. Network records are historical, filtering remained OFF. No enforcement or schedule was enabled.",
-  "pdf_sha256": "0714e360fbcf45a0aaddbb9adf4cd81415d472791bbdeb032df4cdbd9084f31c",
+  "pdf_sha256": "f3da477cb65a6b3bcc2097fb2e6da3296fb6625469826cdc7195841d37ef7138",
   "pdf_file": "ROB-Viper-User-Manual-0.8.1-build19.pdf",
-  "pdf_bytes": 5809425,
+  "pdf_bytes": 5813100,
   "pdf_image_count": 43,
-  "description": "Published 18 guided-workflow screenshots; PDF includes 25 earlier historical images."
+  "description": "Published 18 guided-workflow screenshots; PDF includes 25 earlier historical images and the final controlled-remediation record."
 }

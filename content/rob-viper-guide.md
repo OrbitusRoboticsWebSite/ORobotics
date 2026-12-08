@@ -1,7 +1,7 @@
 ---
 title: "ROB Viper user manual and RedAgent inventory guide"
 url: "/products/rob-viper/guide/"
-description: "ROB Viper 0.8.1 (19): illustrated binary review, investigations and RedAgent interface-bound path and passive Wi-Fi teardown evidence workflows."
+description: "ROB Viper 0.8.1 (19): illustrated investigations, RedAgent path/Wi-Fi evidence workflows, and the final Orbi-WAN/AT&T-gateway remediation record."
 draft: false
 ---
 
@@ -9,7 +9,7 @@ Updated December 7, 2026 for **ROB Viper 0.8.1 (19)**. The installed development
 
 [Start the illustrated walkthrough](/products/rob-viper/investigations/) — nineteen workflows with eighteen unique workflow screenshots covering binary review, Codex sharing settings, device identity, scoped plans, evidence recovery, bound path measurement and capture-scoped Wi-Fi teardown review.
 
-[Download the updated 55-page illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+[Download the updated 56-page illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
 
 The workflows below describe earlier scanner and inventory features. Use the current [RedAgent pilot](/r/#inventory) for its **Installed apps** workflow; Viper development features and RedAgent distribution are separate.
 
@@ -33,6 +33,16 @@ The workflows below describe earlier scanner and inventory features. Use the cur
 5. Read WAN throughput, latency, raw output and binding evidence together. A requested **LAN reflector IP** is retained as **adapter-unavailable** because controlled `iperf3` execution is not implemented in this version. Run that LAN test separately; a gateway ping is not LAN throughput.
 
 A completed WAN result cannot by itself separate the client link, mesh backhaul, router, ISP, test endpoint or transient congestion. It collects no 802.11 management frames and cannot establish deauthentication.
+
+## Interpret the final routing-boundary A/B
+
+The December 7 investigation used a controlled boundary intervention after the original failure. The AT&T gateway applied **DHCPS-fixed IP Passthrough to the Orbi WAN client only**, then restarted and flushed its prior connection/NAT state; AT&T firewall controls stayed **On** for devices using the AT&T gateway directly.
+
+The two post-change runs measured **780/774 Mbit/s** and **804/766 Mbit/s** download/upload, with **33 ms** and **27 ms** base RTT respectively. Both retained **0% gateway loss** and reported no warnings. A persisted synchronized download then measured **803.87 Mbit/s** with **15.399 ms** base RTT. The Orbi gateway, AT&T gateway and public probe each returned 22 of 22 probes with 0% loss; their average/maximum latencies were **6.883/17.868 ms**, **7.664/23.849 ms** and **13.984/38.006 ms**. All commands exited successfully. This replaced the pre-change multi-second latency and **9.1% loss**.
+
+The queue collapse disappeared after that combined change. Removing the prior second private-address NAT translation from the Orbi path, changing boundary handling and restarting/flushing gateway state strongly implicate the Orbi-WAN/AT&T-gateway state and forwarding/firewall boundary, including the former double-NAT condition. Because those actions occurred together, the evidence cannot separate passthrough semantics from the restart/NAT-state flush or establish a specific firewall code path, internal queue implementation or firmware exploit. No collected evidence supports deauthentication, RF jamming, a physical attacker or nation-state attribution. Read the [complete remediation, security-boundary and rollback record](/products/rob-viper/investigations/#controlled-orbi-and-att-remediation-record).
+
+Passthrough is scoped to the Orbi. Keep the Orbi's own firewall, routing policy, firmware and restricted management boundary in place. To reverse the change, disable passthrough, remove the fixed Orbi selection, restore the prior routed configuration, renew the Orbi WAN connection, and repeat the same bounded measurements.
 
 ## Review teardown evidence from a saved capture
 
