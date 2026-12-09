@@ -7,7 +7,7 @@ draft: false
 
 [Musimotion]({{< relref "musimotion.md" >}}) · [Vision Pro guide]({{< relref "musimotion-vision-guide.md" >}})
 
-The three **3D Models** templates pair a real ROB model with editable titles, animation keys and an original electronic soundtrack. The screenshots show development builds on Mac and iPad. Model authoring is available on Mac in version 1.0.1. The models first shipped on Vision Pro in version 1.0.0 (build 12). [Get Musimotion on the App Store](https://apps.apple.com/app/id750098892).
+The three **3D Models** templates pair a real ROB model with editable titles, animation keys and an original electronic soundtrack. The walkthroughs show the Mac editor and the iPad and Vision Pro simulators. Model authoring is available on Mac in version 1.0.1. The models first shipped on Vision Pro in version 1.0.0 (build 12). [Get Musimotion on the App Store](https://apps.apple.com/app/id750098892).
 
 ## Start with a robot
 
@@ -27,6 +27,42 @@ The three **3D Models** templates pair a real ROB model with editable titles, an
 {{< musimotion-vr-player file="rob-feature-tour" poster="rob-feature-tour" title="ROB Feature Tour, a textured scan with animated camera framing and neon feature names" >}}
 
 *The full 15-second tour follows the scan’s head, speakers and tracks with its original score, Survey Pulse. [Open the movie]({{< asset-url "downloads/musimotion/visionos/rob-feature-tour.mp4" >}}).*
+
+## Replace the soundtrack and play the scene on iPad
+
+The built-in **ROB Optical Close-Up** pairs a 10-second camera move with the score **Optical Drift**. In iPad development build 7, a soundtrack keeps playing between rendered frames. To audition a different score and hear it with the camera move, follow the steps below. The December 9 screenshots use a fresh demonstration project in the iPad Pro simulator.
+
+1. Choose **Create**, then **3D Models**. Select **ROB Optical Close-Up** and choose **Create Presentation**.
+
+   {{< musimotion-capture "playback-build7/template.webp" "New Presentation shows 3D Models selected, ROB Optical Close-Up highlighted and Create Presentation at the bottom right." "ipad" >}}
+
+   *The selected template opens with a 10-second camera move and the score Optical Drift.*
+
+2. Open **Music Studio** above the scene. Check that **Optical Drift** appears beside **Replace Track**. If another track is shown, choose **Done**, open **Objects**, scroll to the audio layer, select it and reopen **Music Studio**.
+
+   {{< musimotion-capture "playback-build7/original.webp" "Music Studio on iPad shows Ambient, 96 BPM and Optical Drift beside the disabled Replace Track control." "ipad" >}}
+
+   *The original score supplies the Ambient style, 96 BPM and four bars. Choose Generate Music to make a take.*
+
+3. Choose **Preview** to listen to the take. Choose **Stop Preview** to stop listening or **New Variation** to try another arrangement.
+
+   {{< musimotion-capture "playback-build7/preview.webp" "The Music Studio audition shows Stop Preview, the generated Neon Crossing take and an enabled Replace Track beside Optical Drift." "ipad" >}}
+
+   *In this example the Local Pattern Model generated Neon Crossing. Replace Track still names Optical Drift as its target.*
+
+4. Choose **Replace Track**. Music Studio closes. Open **Objects** if necessary and scroll to the audio row to see the generated title. Choose **Undo** if you want the previous recording back.
+
+   {{< musimotion-capture "playback-build7/applied.webp" "The Objects list shows Neon Crossing selected on the soundtrack row beside the ROB model." "ipad" >}}
+
+   *The checked audio row now reads Neon Crossing. The ROB model and its text callouts are still in the same scene.*
+
+5. Close **Objects** to see the full canvas. Use **Go to Start** (the leftmost transport button), then tap **Play** (the center triangle). Listen as the model moves toward its optical head. Choose **Save** to keep the new take.
+
+   {{< musimotion-capture "playback-build7/scene.webp" "The ROB Optical Close-Up editor shows the upright scan, Pause on the center transport and the playhead at one second of ten." "ipad" >}}
+
+   *The center control changes to Pause. Here the playhead has reached one second. If you hear no music, check the iPad’s media volume and selected audio output, then confirm the soundtrack is unmuted and spans the part of the scene you are playing.*
+
+[December 9 iPad screenshot details and checksums]({{< asset-url "images/musimotion/ipad/playback-build7/provenance.json" >}}).
 
 ## Import your own model
 

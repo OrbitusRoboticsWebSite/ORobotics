@@ -1,0 +1,55 @@
+{
+  "captured": "2026-12-09",
+  "app": "Musimotion Pro for iPad 1.0.0 (7), development build",
+  "device": "iPad Pro 13-inch (M5) simulator, iPadOS 26.5",
+  "fixture": "Built-in ROB Optical Close-Up, isolated demonstration library and local Music Studio composer. No personal presentation was used.",
+  "method": "Native XCTest screenshots from a single session. Rotated to the displayed orientation, cropped where indicated, resized and converted to WebP.",
+  "source_landscape_dimensions": "2752x2064",
+  "images": [
+    {
+      "file": "template.webp",
+      "capture": "Template Gallery Optical 01 - Selected ROB Optical Close-Up",
+      "source_png_sha256": "84ff8f622971b1ef9447d4fc0666006f9b3fbe9c70c33f0218eab6e0dcdc1c25",
+      "crop_after_orientation": "1360x1460+700+280",
+      "published_dimensions": "1100x1181",
+      "bytes": 60786,
+      "sha256": "2b17f1943c21d97f5cd5fa078cf2ce3d549ef832ee18f310c85670df94f8a706"
+    },
+    {
+      "file": "original.webp",
+      "capture": "Template Gallery Optical 02 - Original soundtrack in Music Studio",
+      "source_png_sha256": "12fef31b79834eeb91314f1166ed9b35fa83f3f7d711683c83eb0059237c8dbc",
+      "crop_after_orientation": "1300x1420+725+310",
+      "published_dimensions": "1000x1092",
+      "bytes": 37086,
+      "sha256": "c72ed0857f08ec30bd606250d6ea156d2e3f1b03af0fa4f267a8e01c857587e9"
+    },
+    {
+      "file": "preview.webp",
+      "capture": "Template Gallery Optical 03 - Preview running and Replace Track enabled",
+      "source_png_sha256": "d60a48020191879b2bed39701eb345a06e993c4719e10dc42b991bd79a1cfb4e",
+      "crop_after_orientation": "1300x1420+725+310",
+      "published_dimensions": "1000x1092",
+      "bytes": 41278,
+      "sha256": "b82749756b1d33c68ce2f8019e37e914a33a90f4ccc28449847f667a68779c11"
+    },
+    {
+      "file": "applied.webp",
+      "capture": "Template Gallery Optical 04 - Replaced soundtrack row",
+      "source_png_sha256": "a51942b63e2306143c32f568a30c647e50a69e6fdd29dce99dbeef3490e2c26b",
+      "crop_after_orientation": "1630x1560+90+72",
+      "published_dimensions": "1100x1053",
+      "bytes": 52484,
+      "sha256": "4c117d663f0cfca4db54fb8f463f55f3cc05bceb271ae82c49e4680d2cd89ae1"
+    },
+    {
+      "file": "scene.webp",
+      "capture": "Template Gallery Optical 06 - Scene time advances",
+      "source_png_sha256": "b5799fa2bc3cc82514413e6b3cbe0f07747993f0da9fe6384476709c814936a2",
+      "crop_after_orientation": null,
+      "published_dimensions": "1500x1125",
+      "bytes": 65758,
+      "sha256": "13d24e0c26bcb1e4fc5b20aaff0329c1d651fbd5ca508c476e46eb61fcc2e831"
+    }
+  ]
+}

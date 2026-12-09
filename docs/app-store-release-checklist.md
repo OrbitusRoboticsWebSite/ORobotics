@@ -240,3 +240,9 @@ Both updates are set to release automatically after approval. The public product
 The U.S. [Mac storefront](https://apps.apple.com/us/app/musimotion-pro/id750098892?platform=mac) lists version 1.0.1 from November 30 (build 8). The [Apple Vision Pro storefront](https://apps.apple.com/us/app/musimotion-pro/id750098892?platform=vision) lists version 1.0.1 from November 28 (build 13). Both builds show Ready for Distribution and their reviews are complete.
 
 App Store Connect shows the iPad 1.0.0 (6) draft as Ready for Review. At this check it has no submission date. The catalog and support page label the iPad edition as being prepared for App Review. The iPad Music Studio walkthrough reuses November simulator captures of the sample presentation. The public download link points to the released Mac and Apple Vision Pro editions.
+
+### iPad development build 7 · December 9, 2026
+
+Build 7 (1.0.0) was installed over the previous development build on a physical iPad. The saved presentation library was verified after installation. Build 7 keeps the soundtrack playing between rendered 3D scene frames. Twenty-one Music Studio tests passed on the iPad Pro simulator. The simulator UI test exercised original scene Play, Music Studio Preview, Replace Track, and editor Play after replacement. Five [December 9 screenshots](../static/images/musimotion/ipad/playback-build7/provenance.json) illustrate this sequence. The public Mac and Vision Pro versions remain 1.0.1.
+
+On the development iPad, a listener confirmed that the original **Optical Drift** soundtrack played smoothly from the start of a newly created **ROB Optical Close-Up** and that the generated replacement sounded clear in the saved project.
