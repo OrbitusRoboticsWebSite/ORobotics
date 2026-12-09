@@ -73,6 +73,8 @@ To carry the selected music beyond its first pass, turn on **Continue soundtrack
 
 For a 3D presentation, follow [Replace the soundtrack and play the scene on iPad]({{< relref "musimotion-model-studio.md" >}}#replace-the-soundtrack-and-play-the-scene-on-ipad). The ROB Optical Close-Up example follows a generated take from Music Studio back to the scene’s transport controls.
 
+iPad version 1.0.0 (build 7) is waiting for Apple review. [Check current platform availability]({{< relref "musimotion.md" >}}).
+
 ## Bring in a track from Gemini
 
 Music Studio renders music on your device. To bring in a track you created separately in Gemini, choose **Download** on the Gemini track and select the audio-only **MP3**. In Musimotion’s artwork editor choose **Add Media**, select the folder-plus button labeled **Import a photo, movie, or audio file**, and choose the MP3. [Google’s music download instructions](https://support.google.com/gemini/answer/16901237?co=GENIE.Platform%3DDesktop&hl=en).

@@ -32,6 +32,8 @@ The three **3D Models** templates pair a real ROB model with editable titles, an
 
 The built-in **ROB Optical Close-Up** pairs a 10-second camera move with the score **Optical Drift**. In iPad development build 7, a soundtrack keeps playing between rendered frames. To audition a different score and hear it with the camera move, follow the steps below. The December 9 screenshots use a fresh demonstration project in the iPad Pro simulator.
 
+iPad version 1.0.0 (build 7) is waiting for Apple review. [Check current platform availability]({{< relref "musimotion.md" >}}).
+
 1. Choose **Create**, then **3D Models**. Select **ROB Optical Close-Up** and choose **Create Presentation**.
 
    {{< musimotion-capture "playback-build7/template.webp" "New Presentation shows 3D Models selected, ROB Optical Close-Up highlighted and Create Presentation at the bottom right." "ipad" >}}
