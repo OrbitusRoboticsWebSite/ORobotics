@@ -7,7 +7,7 @@ draft: false
 
 [Musimotion]({{< relref "musimotion.md" >}}) · [Vision Pro guide]({{< relref "musimotion-vision-guide.md" >}})
 
-The three **3D Models** templates pair a real ROB model with editable titles, animation keys and an original electronic soundtrack. The screenshots show development builds on Mac and iPad. The Mac 1.0.1 submission includes model authoring. The models are included in Vision Pro 1.0.0 build 12. [Get Musimotion on the App Store](https://apps.apple.com/app/id750098892).
+The three **3D Models** templates pair a real ROB model with editable titles, animation keys and an original electronic soundtrack. The screenshots show development builds on Mac and iPad. Model authoring is available on Mac in version 1.0.1. The models first shipped on Vision Pro in version 1.0.0 (build 12). [Get Musimotion on the App Store](https://apps.apple.com/app/id750098892).
 
 ## Start with a robot
 
@@ -110,7 +110,11 @@ The three **3D Models** templates pair a real ROB model with editable titles, an
 
 The first two templates already contain a textured USDZ made from Orbitus’s upright photographic scan. Joint Lab uses 41 colored meshes arranged into 12 links from the public ROB display model. Its example ranges are for presentation animation. [View the original Orbitus model in your browser](https://www.orbitusrobotics.com/rob-model/).
 
-The downloadable package is 100,998 bytes. Its SHA-256 is `cdb65cc4815829ab4291f198a4c3753783af234c09d092d788114cdb49d3951c`.
+The downloadable package is 100,998 bytes. Its SHA-256 checksum is
+
+```text
+cdb65cc4815829ab4291f198a4c3753783af234c09d092d788114cdb49d3951c
+```
 
 [Movie frame counts, audio details and SHA-256 checksums]({{< asset-url "downloads/musimotion/visionos/native-movies.json" >}}).
 

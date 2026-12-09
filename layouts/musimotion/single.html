@@ -32,7 +32,7 @@
         <a class="musimotion-button" href="{{ "products/musimotion/video-templates/" | relURL }}">Browse presentation templates</a>
         <a class="musimotion-button" href="#plans">Compare plans</a>
       </div>
-      <div class="musimotion-status"><span aria-hidden="true"></span><p>November 26, 2026 · Version 1.0.0 is available on Mac (build 7) and Apple Vision Pro (build 12). {{ $app.requirement }} The iPad edition is in development. <a href="#version-1-0-1"><u>See the submitted 1.0.1 updates</u></a>.</p></div>
+      <div class="musimotion-status"><span aria-hidden="true"></span><p>Version 1.0.1 is available on Mac and Apple Vision Pro. {{ $app.requirement }} The iPad edition is being prepared for App Review and requires iPadOS 18 or later. <a href="#version-1-0-1"><u>Read the release highlights</u></a>.</p></div>
     </div>
     <div class="musimotion-hero__stage" aria-label="Musimotion running on iPad">
       {{ $editor := resources.Get "images/products/musimotion/01-editor.webp" }}
@@ -118,21 +118,16 @@
 
   <section class="musimotion-perform" aria-labelledby="musimotion-perform-title">
     <div class="musimotion-perform__copy">
-      <p class="musimotion-kicker"><span>Present differently</span> Replay · interact · export</p>
-      <h2 id="musimotion-perform-title">Not a deck.<br>A performance system.</h2>
-      <p>Replay a precisely authored sequence or interact with it in the moment. Musimotion combines a familiar timeline with a responsive stage so creators can design, rehearse, and deliver from the same project.</p>
-      <ul>
-        <li>Centered playback controls keep transport predictable.</li>
-        <li>Layer spans and keyframes make timing visible.</li>
-        <li>Local projects stay editable and replayable on every plan.</li>
-        <li>Preview exports let you verify the result before upgrading.</li>
-      </ul>
+      <p class="musimotion-kicker"><span>iPad edition</span> Music Studio</p>
+      <h2 id="musimotion-perform-title">Score a brush painting.</h2>
+      <p>In <em>The Ink Gate</em>, a painted dragon unfolds to a shamisen soundtrack. Try a different performance while keeping your brushstrokes and their timing.</p>
+      <p>1. Choose <strong>Create → Black Dragons → The Ink Gate → Create Presentation</strong>. In <strong>Objects</strong>, select <strong>The Ink Gate · Shamisen</strong> and open <strong>Music Studio</strong>.</p>
+      <p>2. Choose <strong>Generate Music</strong> and <strong>Preview</strong>. Choose <strong>Replace Track</strong> to keep the take. <strong>Undo</strong> restores the original score.</p>
+      <a class="musimotion-button" href="{{ "products/musimotion/music-performance/" | relURL }}#audition-a-new-opening">Follow the illustrated walkthrough</a>
     </div>
     <div class="musimotion-perform__images">
-      {{ $phoneLibrary := resources.Get "images/products/musimotion/iphone-01-library.webp" }}
-      {{ $phoneEditor := resources.Get "images/products/musimotion/iphone-02-editor.webp" }}
-      <figure><img src="{{ $phoneLibrary.RelPermalink }}" width="{{ $phoneLibrary.Width }}" height="{{ $phoneLibrary.Height }}" alt="Musimotion project library on iPhone" loading="lazy" decoding="async"><figcaption>Your project library</figcaption></figure>
-      <figure><img src="{{ $phoneEditor.RelPermalink }}" width="{{ $phoneEditor.Width }}" height="{{ $phoneEditor.Height }}" alt="Musimotion compact editor on iPhone" loading="lazy" decoding="async"><figcaption>Create wherever inspiration lands</figcaption></figure>
+      <figure><a href="{{ "images/musimotion/visionos/music-performance/replace-start.webp" | relURL }}"><img src="{{ "images/musimotion/visionos/music-performance/replace-start.webp" | relURL }}" width="660" height="750" alt="Music Studio shows The Ink Gate · Shamisen selected at 64 BPM, with Generate Music available." loading="lazy" decoding="async"></a><figcaption>Before generating a take · November iPad simulator capture</figcaption></figure>
+      <figure><a href="{{ "images/musimotion/visionos/music-performance/replace-preview.webp" | relURL }}"><img src="{{ "images/musimotion/visionos/music-performance/replace-preview.webp" | relURL }}" width="660" height="750" alt="Signal Pulse is previewing. Stop Preview and Replace Track are available for the selected soundtrack." loading="lazy" decoding="async"></a><figcaption>Previewing a replacement on the sample project · November iPad simulator capture</figcaption></figure>
     </div>
   </section>
 
@@ -185,9 +180,9 @@
 
   <section id="vision-preview" class="musimotion-create" aria-labelledby="musimotion-vision-title">
     <div class="musimotion-section-head musimotion-section-head--wide">
-      <p class="musimotion-kicker"><span>Apple Vision Pro</span> Version 1.0.0 · Build 12</p>
+      <p class="musimotion-kicker"><span>Apple Vision Pro</span> Version 1.0.1 · Build 13</p>
       <h2 id="musimotion-vision-title">Your original controls.<br>A volume with real depth.</h2>
-      <p id="version-1-0-1"><strong>Submitted for App Review on November 26.</strong> Mac 1.0.1 build 8 adds editable templates such as Starfield Crawl and The Ink Gate, animated 3D models and scored movie export. Vision Pro 1.0.1 build 13 adds Chill House, Rock and Classical Piano. Audition a new arrangement in Music Studio and add it to the scene timeline.</p>
+      <p id="version-1-0-1">Mac 1.0.1 (build 8), released November 30, adds editable templates such as <a href="{{ "products/musimotion/video-templates/" | relURL }}#paint-a-black-dragon">The Ink Gate</a>, animated 3D models and scored movie export. Vision Pro 1.0.1 (build 13), released November 28, adds Chill House, Rock and Classical Piano to Music Studio. <a href="{{ "products/musimotion/music-performance/" | relURL }}#audition-a-new-opening">Audition a new take</a> and replace the current soundtrack.</p>
       <p>Read existing 2D presentations in the familiar illustrated editor. Choose 3D Volume to animate solid text, shapes and ink behind and in front of the canvas. Mac and iPad render the same saved project through a movable camera.</p>
       <p>On Vision Pro, Open Volume creates a bounded spatial window. Full Immersion surrounds you with the presentation and keeps the original turquoise playback controls within reach. Exit 3D pauses playback and returns to the editor.</p>
       <p>Build a 3D music video from 32 editable designs. Beat Rail Express sends a modeled train along angled tracks, with overhead poles and moving traffic on separate depth planes. Each carriage crosses the signal on a beat. Chroma Nova opens into a colored starburst. Five spherical panoramas surround the viewer with an original environment. On Vision Pro, choose your own audio file to repeat the visual phrase for the whole song.</p>

@@ -234,3 +234,9 @@ Both 1.0.1 releases were built from app commit `03f13c20986fab4b4603da6c53555005
 | visionOS | 13 | 2026-11-26T23:00:30.65Z | `1f35d036-628b-4b5c-becb-941e2b84ea41` | `WAITING_FOR_REVIEW` |
 
 Both updates are set to release automatically after approval. The public product page and catalog distinguish these submissions from version 1.0.0. Both platforms distribute directly through Apple.
+
+## Musimotion Pro platform check — December 9, 2026
+
+The U.S. [Mac storefront](https://apps.apple.com/us/app/musimotion-pro/id750098892?platform=mac) lists version 1.0.1 from November 30 (build 8). The [Apple Vision Pro storefront](https://apps.apple.com/us/app/musimotion-pro/id750098892?platform=vision) lists version 1.0.1 from November 28 (build 13). Both builds show Ready for Distribution and their reviews are complete.
+
+App Store Connect shows the iPad 1.0.0 (6) draft as Ready for Review. At this check it has no submission date. The catalog and support page label the iPad edition as being prepared for App Review. The iPad Music Studio walkthrough reuses November simulator captures of the sample presentation. The public download link points to the released Mac and Apple Vision Pro editions.
