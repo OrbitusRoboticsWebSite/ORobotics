@@ -52,6 +52,8 @@ Choose **Open Astra Copilot** or **Window → ChatGPT Copilot** to see the curre
 
 {{< figure src="/guides/cerebro-copilot/speech-request-result.webp" link="/guides/cerebro-copilot/speech-request-result.webp" alt="After a simulated denial, Voice commands displays the macOS Speech Recognition settings path and the steps for a missing Cerebro entry." caption="This isolated AppKit example shows the response when macOS returns denied. The button remains available to retry." >}}
 
+On one robot Mac, **Set Up Voice Input** immediately returned denied and the Speech Recognition list was empty. Support confirmed that macOS could not read a saved **Allow** decision for Cerebro. If support confirms the same failure on your Mac, save your work, sign out of macOS and sign back in. Reopen **Cerebro** from **Applications** and select **Set Up Voice Input**. This recovery step still needs verification on the affected Mac.
+
 ### 2. Wake ROB and keep talking
 
 1. Say **“Hey Rob.”** When Cerebro answers **“Listening,”** give a request such as **“Turn your head around as far as you can.”** A request can also follow “Hey Rob” in the same sentence. A bare wake opens the microphone immediately. Head attention can begin with your next request.
