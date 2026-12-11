@@ -71,7 +71,7 @@ Copilot uses the robot’s front-facing Luxonis camera for visual questions and 
 
 2. **Give the front stream time to start.** Copilot uses a fresh frame immediately when one is ready. While the stream starts or the image encoder is busy, Copilot waits up to eight seconds for another frame. Each image must still be at most 1.2 seconds old when shared.
 
-3. **Read the camera status.** If the status says **No live front-camera frame arrived**, check the front camera’s power and USB connection. Open **Camera Capture** from Cerebro’s main window and look for a changing preview. A typed request that ended without an image can be sent again with **Include Front Camera** selected. If a spoken visual question cannot get a frame, Copilot can explain the camera problem by voice.
+3. **Read the camera status.** If the status says **No live front-camera frame arrived**, check the front camera’s power and USB connection. Open **Camera Capture** from Cerebro’s main window and look for a changing preview. If the Luxonis stream was working and stops, the December 11 development build restarts its front-camera helper after 12 seconds without another frame. A changing preview confirms recovery. Camera standby keeps capture off. A typed request that ended without an image can be sent again with **Include Front Camera** selected. If a spoken visual question cannot get a frame, Copilot can explain the camera problem by voice.
 
 4. **Check your autonomous allocation.** An active allocation can show **Waiting for a fresh front-camera frame** as the stream starts, or **Waiting for the front camera** with a capture error. Leave it running. A failed capture before submission uses no model turn. Cerebro keeps the allocation and its recorded spend, then retries after a two-second pause when a fresh image is available. To cancel, select **End allocation**. Putting cameras in standby ends the allocation. To resume after standby, say **“Rob, cameras on,”** check the percentage, then choose **Start now**.
 
@@ -106,7 +106,7 @@ On one robot Mac, **Set Up Voice Input** immediately returned denied and the Spe
 
 ### 2. Wake ROB and keep talking
 
-1. Say **“Hey Rob.”** When Cerebro answers **“Listening,”** give a request such as **“Turn your head around as far as you can.”** A request can also follow “Hey Rob” in the same sentence. A bare wake opens the microphone immediately. Head attention can begin with your next request.
+1. Say **“Hey Rob.”** When Cerebro answers **“Listening,”** give a request such as **“Turn your head around as far as you can.”** A request can also follow “Hey Rob” in the same sentence. Head attention can begin with your next request. [If ROB misses your follow-up](#if-rob-misses-your-follow-up), check the voice status.
 2. After Cerebro answers, continue in your own words. You can say **“Say hello to Sam”**, **“Look over here,”** or **“What color is the card I’m holding?”** You can leave the Copilot window closed.
 3. Say **“stop listening”** or **“end conversation”** to close dialogue and end room attention. The Mac stays awake. An open conversation also returns to standby after 45 seconds without a new request. The timer pauses while Astra works and speaks. Say **“Hey Rob”** to start again. **“ROB stop”** requests an immediate robot hold. If the speech recognizer hears only **“stop”** first, Cerebro also requests a hold and ends the conversation. For a conversation-only close, say **“end conversation.”** To put the Mac to sleep, use the spoken power command below.
 
@@ -115,6 +115,16 @@ On one robot Mac, **Set Up Voice Input** immediately returned denied and the Spe
 {{< figure src="/guides/cerebro-copilot/conversation-closed.webp" link="/guides/cerebro-copilot/conversation-closed.webp" alt="The Voice commands area says the conversation closed and prompts the operator to say Hey Rob again." caption="After the conversation closes, say “Hey Rob” to start the next one." >}}
 
 If **Voice commands** shows **Waiting for local microphone input**, check the selected microphone and its input level in **System Settings → Sound → Input**. Check **System Settings → Privacy & Security → Microphone** for microphone access. For speech access, follow **Set up voice input on this Mac** above. Then say **“Hey Rob”** again. Apple recognizes speech on the Mac. Conversation requests go to the ChatGPT account used by Codex. Cerebro handles wake, stop and power commands locally. Nearby voices can be heard during an open conversation. For actions that require approval, Cerebro accepts a fresh final microphone transcript containing the spoken challenge. It does not authenticate the speaker.
+
+#### If ROB misses your follow-up
+
+1. In **Window → ChatGPT Copilot**, say **“Hey Rob.”** Let **“Listening”** finish. Under **Voice commands**, look for **Listening for your next request.** Say **“Look over at me.”** The main window’s **Main AI** transcript shows the words Cerebro accepted.
+
+2. If 45 seconds pass without an accepted first request, **Voice commands** shows a retry. When voice is ready and idle, ROB says the retry once. It stays quiet if you are already speaking or the conversation has had a reply. Say **“Hey Rob, look over at me”** in one sentence. If the microphone wasn’t ready, select **Set Up Voice Input**. If the status says input was interrupted, let recognition restart, then repeat the whole sentence.
+
+{{< figure src="/guides/cerebro-copilot/voice-missed-followup.webp" link="/guides/cerebro-copilot/voice-missed-followup.webp" alt="The Voice commands status says Cerebro missed the request after Hey Rob and suggests saying the name and request together." caption="The missed first request appears here after the listening window closes. This native Copilot panel shows a simulated timeout." >}}
+
+3. If your words appear but the head stays still, check ROB’s reply. Camera attention needs fresh front-camera observations and a known, active neck pose. Open **Camera Capture** and check for a changing front view. ROB can hold its gaze when the view contains several people or the head location is uncertain.
 
 {{< figure src="/guides/cerebro-copilot/microphone.webp" link="/guides/cerebro-copilot/microphone.webp" alt="The synthetic microphone recovery state shows Waiting for local microphone input in the Voice commands area." caption="This status appears when Cerebro is waiting for fresh microphone input after a spoken reply." >}}
 
@@ -228,6 +238,8 @@ In the main robot window, **Send to ROB** also submits an operator message. Appl
 
 ### Development verification
 
+December 11 isolated tests covered a stalled front-camera helper and an Apple Speech request that stopped after partial words. Cerebro restarts recognition when the microphone is still receiving audio, and waits for a final transcript before acting. The signed development build was installed on the robot Mac.
+
 December 10 camera recovery tests used synthetic frames and a simulated account. They covered a ready frame, a delayed next frame, an old frame, missing image data, the retry deadline and camera standby. A failed autonomous capture preserved the allocation and submitted zero model turns. A subsequent fresh frame could be used after the two-second retry delay.
 
 Tests of the rebuilt native speech handler accepted “Hey Rob goto sleep,” “Hey, Rob. Go to sleep.” and a separate “go to sleep” after a fresh wake. The first-reply test also covered an expired ten-second window, an intervening utterance and a closed conversation. These tests supplied transcripts and intercepted the power request before it could reach macOS. After installing the signed build, loudspeaker playback of “Hey Rob” reached the local microphone. Cerebro finished saying “Listening” and opened the first-reply window. “End conversation” closed it. Cameras stayed suspended throughout this acoustic check.
@@ -236,27 +248,15 @@ In a workshop test of the preceding camera-power build, loudspeaker playback rea
 
 The November 30 camera-power build passed isolated checks for the order of recording finalization, camera shutdown, spoken notification and host sleep. Tests covered a failed save, a camera that could not confirm shutdown and cancellation before macOS received a request. The production movie writer wrote synthetic frames to a readable MOV. These recording and sleep tests used generated data and a simulated host sleep request.
 
-The November 30 conversation-attention development build was signed, installed and restarted on the robot Mac. After startup, its microphone reported fresh samples, pan was available, the arms were offline and the RPLidar helper was configured to stay off. No motion, mission or voice review was active at the status check. Physical head tracking and conversation over moving motors were not exercised.
+November 30 workshop builds received spoken wake phrases, answered a follow-up about an earlier discussion, and restored microphone capture. Local checks found a ready pan axis in one build and an unavailable camera and arm gateway in another. Later builds moved sleep recognition to the local power workflow. Human speech over motor noise and physical head tracking were outside these tests.
 
-In a November 30 signed-in Astra test, a greeting to Sam used no images, a question about a colored card used one generated image and received the correct answer, and an attention request checked head status and activated the simulated camera controller without sending another image. The test used no real people, microphones or motors.
-
-The earlier November 30 dynamic-motion development build was installed on the robot Mac and restarted with the robot idle. It received fresh microphone samples, transcribed an addressed request, and answered a follow-up without a second wake phrase. A separate loudspeaker question asking about the robot’s body capabilities could not be confirmed in that test. The head, arms, torso and treads were not exercised.
-
-That room test uncovered a request to go to sleep reaching Astra while the conversation stayed open. In that earlier release, both observed forms closed the conversation locally. The current power workflow accepts the sleep phrase with the name or immediately after the wake cue. A status-only workshop check reported available pan travel and separately identified the missing calibration and feedback for other movement requests.
-
-On November 30 the previous signed development build passed isolated tests for operator-selected pan paths, clipping to the live envelope, calibrated framing, camera-room attention, cancellation and time limits. In an isolated conversation signed-in Astra chose the preparation routine for a request to present both arms, the right-side transfer routine for an empty can requested in the orange bucket, and a six-second, half-meter roam. The native substitutes recorded its choices without moving hardware. The signed-in model advertised text and image inputs; a separate audio attachment probe returned no recognized test word.
-
-The November 30 wake-and-pan development build was installed and restarted on the robot Mac. Its code signature verified and the installed library and bundled steering profile matched the validated build. With the robot idle in the workshop, a loudspeaker played “Hey Rob,” then a separate question about the previous discussion. The installed app’s microphone received the follow-up without a second wake phrase. Astra answered about the earlier camera conversation. Human speech over motor noise, physical head motion and person tracking still need observation.
-
-On-device Apple Speech recognized “Hey Rob,” a one-sentence camera request and “stop listening” from streamed synthetic audio. In a separate test, real signed-in Astra recalled a synthetic name after reconnection. When asked to turn the camera left and right, Astra checked the native pan status and requested the left-right sweep. Isolated fixture tools declined the sweep and sent no hardware output.
-
-In the preceding voice release on November 30, the signed development build was installed on the robot Mac and restarted under supervision. A status-only request in **Window → ChatGPT Copilot** with **Include Front Camera** off displayed **Robot capabilities · idle**. Astra reported that the camera and arm gateway were unavailable. The local robot service reported an inactive mission and no motion in progress. A second request ran the saved ghost-only pour rehearsal and returned **Pour preview · simulated**. Its moving-path checks failed, execution was unavailable, and the planner produced no motor output.
-
-The installed voice update received fresh frames from the USB microphone with on-device recognition enabled. **Verify Group** succeeded inside the installed app. An isolated test fed a synthesized status question through Apple’s on-device recognition and the installed Cerebro code. Signed-in Astra read simulated camera and gateway status, and the speech synthesizer produced reply audio. An operator subsequently reported waking the installed app with “Hey Rob” and receiving a response. The compiled app’s isolated review tests accepted one matching final response and rejected stale answers, cancellations, timeouts and failed cues. Live spoken operation over motor noise and a physical pickup or pour still need verification.
+Separate fixtures verified local pan limits, camera framing, visibility, session cancellation and review challenges. With simulated controllers, signed-in Astra greeted Sam, identified a generated card image, requested camera attention and selected arm and supervised roaming routines. One pour preview failed its path checks. The [source manual’s development verification](https://github.com/RudyAramayo/Cerebro/blob/main/docs/chatgpt-copilot.md#development-verification) records each build, test and hardware limit.
 
 In a separate two-turn test with a real signed-in Astra session and simulated robot tools, the first pickup request returned a moved can and no grasp. After the operator changed the instruction, Astra requested a new workspace search. The fixture returned one unverified candidate. Physical pickup, base motion and liquid transfer require separate hardware verification.
 
 ### Screenshot provenance
+
+Voice follow-up update · December 11, 2026. The missed-request illustration uses Cerebro’s native Copilot window with a simulated timeout.
 
 Camera recovery update · December 10, 2026. The Test one frame and Test Gemini Live controls, both provider statuses, Command field and earlier missing-frame message are crops from the installed Cerebro window. The test outcome includes only latency and credit status.
 
