@@ -238,7 +238,7 @@ In the main robot window, **Send to ROB** also submits an operator message. Appl
 
 ### Development verification
 
-December 11 isolated tests covered a stalled front-camera helper and an Apple Speech request that stopped after partial words. Cerebro restarts recognition when the microphone is still receiving audio, and waits for a final transcript before acting. The signed development build was installed on the robot Mac.
+December 11 isolated tests covered a stalled front-camera helper and an Apple Speech request that stopped after partial words. If the microphone still receives audio, Cerebro restarts recognition. It sends the follow-up to Astra only on a final transcript. The signed development build was installed on the robot Mac.
 
 December 10 camera recovery tests used synthetic frames and a simulated account. They covered a ready frame, a delayed next frame, an old frame, missing image data, the retry deadline and camera standby. A failed autonomous capture preserved the allocation and submitted zero model turns. A subsequent fresh frame could be used after the two-second retry delay.
 
