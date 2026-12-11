@@ -7,7 +7,7 @@ description: "Use the ChatGPT Copilot in the Cerebro development build. Follow t
 social_image: "images/products/cerebro-console.webp"
 ---
 
-Address ROB by voice while Cerebro runs on the robot Mac. The Copilot window is optional. Astra receives your command in your own words, checks the robot’s capabilities and chooses a task or a movement that fits its current limits. The development build uses GPT-6.2 Astra through a local Codex installation signed in to ChatGPT. Gemini Live and OpenAI Realtime are disabled, including configurations migrated from earlier builds.
+Address ROB by voice while Cerebro runs on the robot Mac. The Copilot window is optional. Astra receives your command in your own words, checks the robot’s capabilities and chooses a task or a movement that fits its current limits. The development build uses GPT-6.2 Astra through a local Codex installation signed in to ChatGPT. The optional [Gemini Live comparison](#compare-with-gemini-live) uses a separate Google API key. Astra handles the robot’s regular conversations and autonomous camera sessions.
 
 ### Start an autonomous camera session
 
@@ -44,6 +44,22 @@ The December 10, 2026 development build opens **ChatGPT Copilot** at launch. Und
 {{< figure src="/guides/cerebro-copilot/one-frame-receipt.webp" link="/guides/cerebro-copilot/one-frame-receipt.webp" alt="One-frame test ended. Frame to final reply 9779 ms. Estimated credit usage unavailable." caption="The installed build received one Astra reply in 9.779 seconds on December 10, 2026. Codex supplied no attributable credit estimate to the app during that test." >}}
 
 Codex reports attributable usage after a submitted turn. During ongoing autonomy, Cerebro checks the remaining allocation before starting another turn. The provider can report a cost above that amount for one completed turn. If the status reads **Estimated credit usage unavailable**, the elapsed time is still valid. A charge may appear in the account’s Codex usage. Check there before submitting another sample.
+
+### Compare with Gemini Live
+
+1. **Set up Google access.** From the Cerebro source checkout on the robot Mac, run `Scripts/set-gemini-api-key.sh` and enter your Google AI Studio API key at the secure Keychain prompt. Cerebro reads the key when you choose **Test Gemini Live**. An operator-managed launch can also supply `GEMINI_API_KEY` in the app’s environment.
+
+2. **Choose Test Gemini Live.** Finish any Astra turn or allocation first. Cerebro establishes a Google Live session, then sends one fresh front-camera still and the same short visual question. It requests Gemini 4 Live first. If model setup fails, it can check Google’s model list for another supported Live model before sharing the image. It then closes the Live connection after the reply. The test sends no microphone input and has no robot tools. Select **Cancel Gemini test** to stop a test in progress.
+
+{{< figure src="/guides/cerebro-copilot/gemini-frame-controls.webp" link="/guides/cerebro-copilot/gemini-frame-controls.webp" alt="Test Gemini Live sits beside the label “One still to Google. Gemini API billing is separate.”" caption="Choose Test Gemini Live for a separate Google API request. This crop shows the installed comparison control." >}}
+
+3. **Compare the receipts.** **Gemini test status** shows the model used. **Frame to first audio** measures when the first audio reached Cerebro. **Frame to complete turn** measures when Google finished the reply. Both start at the sensor exposure. Use the complete-turn value alongside Astra’s **Frame to final reply**. Each provider receives a separately captured frame. One sample per provider measures that run.
+
+4. **If setup fails, read the status.** In the December 10 check, the Google project listed Gemini 4 Live and four other supported models. The Live server closed during setup with code 1011. The app produced no Gemini audio, complete-turn time or usage receipt. Once the provider accepts setup, choose **Test Gemini Live** again for a fresh comparison.
+
+{{< figure src="/guides/cerebro-copilot/gemini-live-setup-result.webp" link="/guides/cerebro-copilot/gemini-live-setup-result.webp" alt="Gemini reports an internal Live server error during setup, with WebSocket close 1011 after a successful upgrade." caption="December 10, 2026, robot Mac. Google listed five Live models for the configured key. Session setup ended with code 1011, including on the last model tried. Cerebro had not sent the image." >}}
+
+Google meters the request under the Gemini project’s API plan. The Codex percentage applies to Astra. Gemini can report input, output and total tokens. Google’s paid rate varies by model and by text, images or audio, so a mixed token total alone cannot establish a dollar charge. Check the Google project’s usage and billing for that amount. [Google model pricing](https://aistudio.google.com/docs/models/gemini-4-live#pricing).
 
 ### Recover a missing front-camera frame
 
@@ -208,7 +224,7 @@ For a computer task outside the in-app robot tools, say **“Hey Rob, open ChatG
 
 ### Other input and billing
 
-In the main robot window, **Send to ROB** also submits an operator message. Apple Speech recognizes your voice on the Mac. Cerebro sends the final transcribed command directly to the signed-in Astra session. The model reports text and image input, and the sound of your voice stays on the Mac. The automatic scene summary provides anonymous detection counts, horizontal region and freshness. When a spoken question needs visual details, Astra can request a front-camera still for that turn. Images stay out of the local conversation checkpoint. Spoken replies play through ROB’s local speech output. Messages conversations use their own local inference. Background robot and show dialogue stays local. Each Copilot turn uses the account selected in Codex. Changing Cerebro’s routing stops its Live API calls. Existing Google project billing, credit purchases and other applications using those credentials are managed separately.
+In the main robot window, **Send to ROB** also submits an operator message. Apple Speech recognizes your voice on the Mac. Cerebro sends the final transcribed command directly to the signed-in Astra session. The model reports text and image input, and the sound of your voice stays on the Mac. The automatic scene summary provides anonymous detection counts, horizontal region and freshness. When a spoken question needs visual details, Astra can request a front-camera still for that turn. Images stay out of the local conversation checkpoint. Spoken replies play through ROB’s local speech output. Messages conversations use their own local inference. Background robot and show dialogue stays local. Astra turns use the account selected in Codex. The separate Test Gemini Live button uses the Google project associated with its API key. Credit purchases and usage from other applications appear in the relevant provider account.
 
 ### Development verification
 
@@ -242,6 +258,6 @@ In a separate two-turn test with a real signed-in Astra session and simulated ro
 
 ### Screenshot provenance
 
-Camera recovery update · December 10, 2026. The Test one frame controls, outcome, Command field and earlier missing-frame status are crops from the installed Cerebro window. The test outcome includes only latency and credit status.
+Camera recovery update · December 10, 2026. The Test one frame and Test Gemini Live controls, both provider statuses, Command field and earlier missing-frame message are crops from the installed Cerebro window. The test outcome includes only latency and credit status.
 
 Guide edition 8 · November 30, 2026. The November illustrations render Cerebro’s AppKit controls with synthetic commands, replies and timestamps. The greeting, attention, card and commanded-pan examples use the Main AI transcript rows. The greeting, attention and card replies come from a separate signed-in Astra test with simulated controllers and a generated image. The four camera power illustrations use Cerebro’s Voice commands label with simulated native outcomes. Other examples use the Settings and Copilot panels. Rendering the illustrations used no robot hardware, camera capture or model connection.

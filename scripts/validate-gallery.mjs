@@ -927,15 +927,23 @@ async function main() {
   const publicFiles = await walk(publicRoot, "published site");
   let publicBytes = 0;
   let libertyGuideBytes = 0;
+  let cerebroGuideBytes = 0;
+  const cerebroGuideRoot = path.join(publicRoot, "guides", "cerebro-copilot") + path.sep;
+  const cerebroProductPage = path.join(publicRoot, "products", "cerebro", "index.html");
   const libertyGuideRoot = path.join(publicRoot, "guides", "deus-ex-tribute") + path.sep;
   for (const publicFile of publicFiles) {
     const details = await stat(publicFile);
     publicBytes += details.size;
     if (publicFile.startsWith(libertyGuideRoot)) libertyGuideBytes += details.size;
+    if (publicFile === cerebroProductPage || publicFile.startsWith(cerebroGuideRoot)) cerebroGuideBytes += details.size;
     const extension = path.extname(publicFile).toLowerCase();
     expect(extension !== ".heic", `Published HEIC original: ${path.relative(publicRoot, publicFile)}`);
     expect(extension !== ".mov", `Published MOV original: ${path.relative(publicRoot, publicFile)}`);
   }
+  // The previously published Cerebro page and illustration directory totaled 161,599 bytes.
+  // Only growth in those two paths can use the camera comparison guide allowance.
+  const cerebroGuideGrowth = Math.max(0, cerebroGuideBytes - 161599);
+  expect(cerebroGuideGrowth <= 24 * 1024, "Cerebro camera guide additions exceed 24 KiB");
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.
@@ -944,8 +952,8 @@ async function main() {
     // The annual picker shell and its illustrated guide add up to 224 KiB. Photo editions stay in CloudKit.
     // The 55-page Viper manual revision and four full-resolution RedAgent workflow captures add about 2 MiB.
     // The five compressed Cerebro credit/permission figures and their operator guide add under 32 KiB.
-    publicBytes - libertyGuideBytes <= (507 * 1024 + 416) * 1024,
-    `Published site excluding Liberty Island guide exceeds 507 MiB + 416 KiB: ${((publicBytes - libertyGuideBytes) / 1024 / 1024).toFixed(1)} MiB`,
+    publicBytes - libertyGuideBytes - cerebroGuideGrowth <= (507 * 1024 + 416) * 1024,
+    `Published site excluding the budgeted guide additions exceeds 507 MiB + 416 KiB: ${((publicBytes - libertyGuideBytes - cerebroGuideGrowth) / 1024 / 1024).toFixed(1)} MiB`,
   );
 
   const htmlFiles = publicFiles.filter((file) => path.extname(file).toLowerCase() === ".html");
