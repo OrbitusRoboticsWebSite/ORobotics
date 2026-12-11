@@ -11,11 +11,11 @@ Address ROB by voice while Cerebro runs on the robot Mac. The Copilot window is 
 
 ### Start an autonomous camera session
 
-The December 10, 2026 development build opens **ChatGPT Copilot** at launch. Under **Autonomous camera**, Cerebro can take the first turn. It sends a recent front-camera still to GPT-6.2 Astra through the signed-in Codex account, speaks a short observation or question, and listens for a reply. The front camera works independently of the Insta360 and arms.
+The December 10, 2026 development build opens **ChatGPT Copilot** at launch. Under **Autonomous camera**, Cerebro can take the first turn. It sends a recent front-camera still to GPT-6.2 Astra through the signed-in Codex account, speaks a short observation or question, and listens for a reply. To measure one image before starting ongoing observations, see [Test one front-camera frame](#test-one-front-camera-frame).
 
 1. **Choose the task and allocation.** In **% of remaining Codex credits**, enter a whole number from 1 to 100. A blank task tells Cerebro to observe and talk while stationary. Enter a task to let Astra propose supported native head, arm, gripper, torso or base operations. The existing motion readback, filming cue, hardware interlocks and Robot Stop apply. Select **Start now** to begin. Ordinary manually initiated Copilot conversations remain available without an autonomous allocation.
 
-{{< figure src="/guides/cerebro-copilot/credit-setup.webp" link="/guides/cerebro-copilot/credit-setup.webp" alt="The native Autonomous camera controls show a task, a percentage field, Start now, Start next launch and End allocation." caption="Enter your own percentage. The 2% allocation and card task are synthetic examples in the native development panel." >}}
+{{< figure src="/guides/cerebro-copilot/credit-setup.webp" link="/guides/cerebro-copilot/credit-setup.webp" alt="The native Autonomous camera controls show a task, a percentage field, Start now, Start next launch and End allocation." caption="Enter your own percentage. The 2% allocation and card task are synthetic examples in the earlier development panel. The updated controls appear under Test one front-camera frame." >}}
 
 2. **Schedule the next startup.** Choose **Start next launch** to reserve the task for one launch. The status confirms the schedule. **End allocation** cancels it. Cerebro consumes the schedule before connecting, so repeated launches cannot silently renew it.
 
@@ -27,9 +27,39 @@ The December 10, 2026 development build opens **ChatGPT Copilot** at launch. Und
 
 4. **Respond or end the task.** Answer a spoken question during the listening window. Once the room is idle again, Cerebro checks for a changed local person count or view region and revisits a stable room at most once every 20 seconds. Each camera turn takes the newest available image, resizes it to at most 640 pixels on the long side, and allows one model turn in flight. Astra can stay quiet. **End allocation** ends the session and requests a hold. **Robot Stop** is available throughout.
 
-5. **Recover an incomplete session.** If Codex cannot report a positive numeric balance, check the account signed in to Codex. If it cannot attribute usage, inspect Codex usage before starting again. If the status says the camera is waiting, check the front-camera connection and configuration. For camera standby, say **“Rob, cameras on”** and then choose **Start now**. If another robot operation owns the camera or body, the status identifies the wait.
+5. **Recover an incomplete session.** If Codex cannot report a positive numeric balance, check the account signed in to Codex. If it cannot attribute usage, inspect Codex usage before starting again. If the status says the camera is waiting, follow [Recover a missing front-camera frame](#recover-a-missing-front-camera-frame). If standby ended that allocation, say **“Rob, cameras on”** and then choose **Start now**. If another robot operation owns the camera or body, the status identifies the wait.
 
 {{< figure src="/guides/cerebro-copilot/credit-blocked.webp" link="/guides/cerebro-copilot/credit-blocked.webp" alt="The native recovery state reports that Codex did not return a positive numeric credit balance." caption="The missing-balance state is simulated. A failed balance check stops the allocation before a camera turn is submitted." >}}
+
+### Test one front-camera frame
+
+1. **Set an allowance.** Open **Window → ChatGPT Copilot**. Under **Autonomous camera**, enter the largest percentage of your remaining Codex credits you want to allocate. For example, 5% of a hypothetical 200-credit balance gives the session a 10-credit allowance. Entering 5% spends zero credits. Finish any active turn or allocation before starting this test.
+
+2. **Choose Test one frame.** Cerebro requests one fresh image from its front camera and asks Astra to describe one visible object in a short sentence. The test has no robot tools and submits at most one model turn. It ends after this sample.
+
+{{< figure src="/guides/cerebro-copilot/one-frame-controls.webp" link="/guides/cerebro-copilot/one-frame-controls.webp" alt="The percentage field shows 5 and the button row starts with Test one frame, followed by Start now." caption="Choose Test one frame for a single observation. The 5% shown in this installed development build is the selected allowance." >}}
+
+3. **Read the result.** The **Conversation** box shows Astra’s answer. When Codex supplies the turn’s estimate, **Autonomous camera** displays **One-frame test complete**, followed by **Estimated … credits** and **Frame to final reply … ms**. These values show the cost Codex attributed to that one turn and the elapsed time from the camera’s sensor timestamp to Astra’s final reply. This timing includes preparing and sharing the image and model response time. Time spent waiting before that frame was captured and time spent speaking afterward fall outside this measurement.
+
+{{< figure src="/guides/cerebro-copilot/one-frame-receipt.webp" link="/guides/cerebro-copilot/one-frame-receipt.webp" alt="One-frame test ended. Frame to final reply 9779 ms. Estimated credit usage unavailable." caption="The installed build received one Astra reply in 9.779 seconds on December 10, 2026. Codex supplied no attributable credit estimate to the app during that test." >}}
+
+Codex reports attributable usage after a submitted turn. During ongoing autonomy, Cerebro checks the remaining allocation before starting another turn. The provider can report a cost above that amount for one completed turn. If the status reads **Estimated credit usage unavailable**, the elapsed time is still valid. A charge may appear in the account’s Codex usage. Check there before submitting another sample.
+
+### Recover a missing front-camera frame
+
+Copilot uses the robot’s front-facing Luxonis camera for visual questions and autonomous camera turns. The arms and Insta360 panorama can stay off.
+
+1. **Try one visual question.** In **Window → ChatGPT Copilot**, type a question about something currently in front of the robot, select **Include Front Camera**, then choose **Send to Astra**. This sends one fresh color image and the question to the ChatGPT account used by Codex. The checkbox clears after each send.
+
+{{< figure src="/guides/cerebro-copilot/attach-front-camera.webp" link="/guides/cerebro-copilot/attach-front-camera.webp" alt="The Command field and Include Front Camera checkbox in the installed Copilot window." caption="Type the question first, then select Include Front Camera for this turn. This crop shows the controls on the robot Mac." >}}
+
+2. **Give the front stream time to start.** Copilot uses a fresh frame immediately when one is ready. While the stream starts or the image encoder is busy, Copilot waits up to eight seconds for another frame. Each image must still be at most 1.2 seconds old when shared.
+
+3. **Read the camera status.** If the status says **No live front-camera frame arrived**, check the front camera’s power and USB connection. Open **Camera Capture** from Cerebro’s main window and look for a changing preview. A typed request that ended without an image can be sent again with **Include Front Camera** selected. If a spoken visual question cannot get a frame, Copilot can explain the camera problem by voice.
+
+4. **Check your autonomous allocation.** An active allocation can show **Waiting for a fresh front-camera frame** as the stream starts, or **Waiting for the front camera** with a capture error. Leave it running. A failed capture before submission uses no model turn. Cerebro keeps the allocation and its recorded spend, then retries after a two-second pause when a fresh image is available. To cancel, select **End allocation**. Putting cameras in standby ends the allocation. To resume after standby, say **“Rob, cameras on,”** check the percentage, then choose **Start now**.
+
+{{< figure src="/guides/cerebro-copilot/front-frame-earlier-message.webp" link="/guides/cerebro-copilot/front-frame-earlier-message.webp" alt="Earlier Copilot status reading “A fresh front camera frame was unavailable. You can continue by voice.”" caption="This was the entire message in the earlier December 10 build on the robot Mac. Voice and typed conversation remain available while the camera recovers." >}}
 
 ### 1. Set up the robot Mac
 
@@ -182,6 +212,8 @@ In the main robot window, **Send to ROB** also submits an operator message. Appl
 
 ### Development verification
 
+December 10 camera recovery tests used synthetic frames and a simulated account. They covered a ready frame, a delayed next frame, an old frame, missing image data, the retry deadline and camera standby. A failed autonomous capture preserved the allocation and submitted zero model turns. A subsequent fresh frame could be used after the two-second retry delay.
+
 Tests of the rebuilt native speech handler accepted “Hey Rob goto sleep,” “Hey, Rob. Go to sleep.” and a separate “go to sleep” after a fresh wake. The first-reply test also covered an expired ten-second window, an intervening utterance and a closed conversation. These tests supplied transcripts and intercepted the power request before it could reach macOS. After installing the signed build, loudspeaker playback of “Hey Rob” reached the local microphone. Cerebro finished saying “Listening” and opened the first-reply window. “End conversation” closed it. Cameras stayed suspended throughout this acoustic check.
 
 In a workshop test of the preceding camera-power build, loudspeaker playback reached the robot’s local microphone. After the camera-off command, the running front-camera helper exited, fresh frames stopped arriving and the last image cleared. The Mac remained awake with local microphone input available. With cameras still off, a spoken follow-up without the wake phrase received the requested “Microphone check complete” reply. A subsequent “Rob, cameras on” started a new helper and its front-camera frames resumed. The belly and panorama cameras were already idle during this check. A separate spoken sleep command reached macOS. Its power log recorded software sleep and, later, a full wake from local input.
@@ -210,4 +242,6 @@ In a separate two-turn test with a real signed-in Astra session and simulated ro
 
 ### Screenshot provenance
 
-Guide edition 8 · November 30, 2026. The illustrations render Cerebro’s AppKit controls with synthetic commands, replies and timestamps. The greeting, attention, card and commanded-pan examples use the Main AI transcript rows. The greeting, attention and card replies come from a separate signed-in Astra test with simulated controllers and a generated image. The four camera power illustrations use Cerebro’s Voice commands label with simulated native outcomes. Other examples use the Settings and Copilot panels. Rendering the illustrations used no robot hardware, camera capture or model connection.
+Camera recovery update · December 10, 2026. The Test one frame controls, outcome, Command field and earlier missing-frame status are crops from the installed Cerebro window. The test outcome includes only latency and credit status.
+
+Guide edition 8 · November 30, 2026. The November illustrations render Cerebro’s AppKit controls with synthetic commands, replies and timestamps. The greeting, attention, card and commanded-pan examples use the Main AI transcript rows. The greeting, attention and card replies come from a separate signed-in Astra test with simulated controllers and a generated image. The four camera power illustrations use Cerebro’s Voice commands label with simulated native outcomes. Other examples use the Settings and Copilot panels. Rendering the illustrations used no robot hardware, camera capture or model connection.
