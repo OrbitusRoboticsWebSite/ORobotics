@@ -939,7 +939,7 @@ async function main() {
     publicBytes += details.size;
     if (publicFile.startsWith(libertyGuideRoot)) libertyGuideBytes += details.size;
     if (publicFile === cerebroProductPage || publicFile.startsWith(cerebroGuideRoot)) cerebroGuideBytes += details.size;
-    if (publicFile.startsWith(cerebroGuideRoot) && /^social-(greeting-control|greeting-spoken|greeting-reply|greeting-followup|greeting-weather|head-tracking|neck-startup)\.webp$/.test(path.basename(publicFile))) {
+    if (publicFile.startsWith(cerebroGuideRoot) && /^(?:social-(?:greeting-control|greeting-spoken|greeting-reply|greeting-followup|greeting-weather|head-tracking|neck-startup)|visitor-questions-(?:paused|weather|speaker|wake))\.webp$/.test(path.basename(publicFile))) {
       visitorIllustrationBytes += details.size;
     }
     if (publicFile.startsWith(cerebroGuideRoot) && /^(?:spoken-info-(?:city|weather|news|error|location)|voice-status-(?:mic|recognition)|filming-group-(?:opt-in|unavailable)|messages-privacy-(?:controls|waiting|denied|ready|report))\.webp$/.test(path.basename(publicFile))) {
@@ -955,10 +955,10 @@ async function main() {
   // The previously published Cerebro page and illustration directory totaled 161,599 bytes.
   // The guide adds native voice, filming, and Messages panels plus cropped terminal excerpts.
   const cerebroGuideGrowth = Math.max(0, cerebroGuideBytes - 161599);
-  expect(visitorIllustrationBytes <= 16 * 1024, "Cerebro visitor greeting illustrations exceed 16 KiB");
+  expect(visitorIllustrationBytes <= 28 * 1024, "Cerebro visitor greeting and conversation illustrations exceed 28 KiB");
   expect(copilotIllustrationBytes <= 44 * 1024, "Cerebro voice, filming and privacy guide illustrations exceed 44 KiB");
   expect(transcriptIllustrationBytes <= 20 * 1024, "Cerebro Main AI transcript illustrations exceed 20 KiB");
-  expect(cerebroGuideGrowth - visitorIllustrationBytes - copilotIllustrationBytes - transcriptIllustrationBytes <= 54 * 1024, "Cerebro operator guide additions exceed 54 KiB excluding individually budgeted illustrations");
+  expect(cerebroGuideGrowth - visitorIllustrationBytes - copilotIllustrationBytes - transcriptIllustrationBytes <= 58 * 1024, "Cerebro operator guide additions exceed 58 KiB excluding individually budgeted illustrations");
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.
