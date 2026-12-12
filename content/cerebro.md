@@ -83,6 +83,28 @@ On the robot Mac, sign in to Codex with the ChatGPT account you intend to use. I
 
 Choose **Open Astra Copilot** or **Window → ChatGPT Copilot** to see the current voice state and typed conversation. The main window’s **Main AI** transcript shows spoken requests and replies. You can give commands without using the window.
 
+#### Check privacy access after reinstalling
+
+1. **Open the installed copy.** Quit Cerebro and open **Applications → Cerebro** on the robot Mac. For a development reinstall, the installer checks the app identifier, signature and compatibility with the previous build before replacement. If it reports incompatible signing identities, keep using the previous installation and give the error to the person supplying the update. macOS manages consent separately for each service.
+
+2. **Check the feature you use.** From the Cerebro checkout in Terminal, run `python3 Scripts/cerebroctl.py privacy.status`. The read-only report identifies the running app and lists microphone, speech recognition, camera, Accessibility, screen capture and Messages inbox access. An enabled bridge also reports its state and Messages Automation status. Compare `result.bundle_path` with the copy you opened and read `result.permissions`. A readable inbox reports `readable`; a disabled bridge reports `bridge_disabled`. A `pending` result can be checked again. The report returns no message text and opens no permission prompt. For voice, use [Set up voice input on this Mac](#set-up-voice-input-on-this-mac). For remote desktop mouse and keyboard control, use **System Settings → Privacy & Security → Accessibility → Cerebro**. Screen capture applies to viewing that desktop.
+
+{{< figure src="/guides/cerebro-copilot/messages-privacy-report.webp" link="/guides/cerebro-copilot/messages-privacy-report.webp" alt="Sample privacy report shows readable Messages inbox, allowed microphone and speech recognition, and unavailable remote desktop permissions." caption="This terminal excerpt shows the permissions section from the actual command with simulated values. The inbox check runs only when the bridge is enabled." >}}
+
+3. **For Messages replies,** confirm Messages is signed in to the same macOS login. On the first enabled launch or after you re-enable the bridge, Cerebro can open Messages once in the background. If you later quit Messages, reopen it to resume the bridge. In **Cerebro → Settings… → Messages**, choose **Open Full Disk Access Settings** if the bridge reports it cannot read the inbox. Enable the installed Cerebro app and reopen it after granting access. **Request Messages Automation Access** checks permission to send through Messages and can show Apple’s consent prompt. If access was denied, choose **Open Automation Settings** and enable **Cerebro → Messages**, then check again. [Apple’s guide to Full Disk Access](https://support.apple.com/en-us/149699).
+
+{{< figure src="/guides/cerebro-copilot/messages-privacy-controls.webp" link="/guides/cerebro-copilot/messages-privacy-controls.webp" alt="The Messages settings permissions box offers Open Full Disk Access Settings, Open Automation Settings and Request Messages Automation Access." caption="Use the Messages request button for replies. This is the native permissions panel rendered in isolation." >}}
+
+4. **Distinguish waiting from a missing grant.** Open **Window → Service Status…**, find **Messages AI Bridge** under **Connections**, and expand its disclosure arrow. At launch the card shows **Working** while an enabled bridge checks Automation in the background. If macOS takes longer than five seconds, the card shows **Degraded** and the bridge checks again after 10, 20, 40 and then 60 seconds between attempts. The expanded card gives the next retry delay. A closed Messages app can also leave the check waiting with an unknown decision. **Unavailable** with a message about Automation directs you to the permission controls above.
+
+{{< figure src="/guides/cerebro-copilot/messages-privacy-waiting.webp" link="/guides/cerebro-copilot/messages-privacy-waiting.webp" alt="The expanded Messages AI Bridge card shows Degraded and explains that macOS has yet to return a decision." caption="This simulated timeout shows the delay before Cerebro checks again." >}}
+
+{{< figure src="/guides/cerebro-copilot/messages-privacy-denied.webp" link="/guides/cerebro-copilot/messages-privacy-denied.webp" alt="The Messages AI Bridge card shows Unavailable and explains that returning replies requires Automation permission." caption="When the permission check calls for action, use the controls in Settings → Messages. This is an isolated service-card example." >}}
+
+5. **Verify the result.** The expanded card shows **Healthy** when the bridge is listening. To test replies, have an approved sender send a new, ordinary text in an existing one-to-one chat. Check that the reply appears there. If the bridge reports a delivery error, expand the card and read **Last delivery error**.
+
+{{< figure src="/guides/cerebro-copilot/messages-privacy-ready.webp" link="/guides/cerebro-copilot/messages-privacy-ready.webp" alt="The Messages AI Bridge card shows Healthy and says it is listening for approved one-to-one conversations." caption="Healthy confirms the bridge is listening. This example uses a simulated state. To verify delivery, check a reply in the intended conversation." >}}
+
 #### Choose filming announcements
 
 1. Open **Cerebro → Settings… → Astra Copilot**. **Announce filming before motion** starts off, including on Macs with a saved filming group. Leave it cleared for quiet Copilot movements. The Mac remembers the setting.
@@ -322,7 +344,7 @@ In a separate two-turn test with a real signed-in Astra session and simulated ro
 
 ### Screenshot provenance
 
-December 11, 2026 speech diagnostics. The two terminal excerpts show output from Cerebro’s status command with a simulated local bridge response. Both examples use invented microphone and recognition readings. The filming illustrations use the native Astra Copilot settings panel with simulated group verification.
+December 11, 2026 speech diagnostics. The two terminal excerpts show output from Cerebro’s status command with a simulated local bridge response. Both examples use invented microphone and recognition readings. The filming illustrations use the native Astra Copilot settings panel with simulated group verification. The Messages permissions panel and service cards were rendered from Cerebro’s native UI with isolated example states.
 
 Spoken weather, publisher headlines and direct “Rob” address · December 11, 2026 development build. The examples use Cerebro’s native Copilot window. Weather, news and provider-error screens use synthetic provider responses. The greeting, close and retry screens show the revised local speech states.
 
