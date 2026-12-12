@@ -929,7 +929,7 @@ async function main() {
   let libertyGuideBytes = 0;
   let cerebroGuideBytes = 0;
   let visitorIllustrationBytes = 0;
-  let spokenInfoIllustrationBytes = 0;
+  let copilotIllustrationBytes = 0;
   const cerebroGuideRoot = path.join(publicRoot, "guides", "cerebro-copilot") + path.sep;
   const cerebroProductPage = path.join(publicRoot, "products", "cerebro", "index.html");
   const libertyGuideRoot = path.join(publicRoot, "guides", "deus-ex-tribute") + path.sep;
@@ -941,19 +941,19 @@ async function main() {
     if (publicFile.startsWith(cerebroGuideRoot) && /^social-(greeting-control|greeting-spoken|head-tracking|neck-startup)\.webp$/.test(path.basename(publicFile))) {
       visitorIllustrationBytes += details.size;
     }
-    if (publicFile.startsWith(cerebroGuideRoot) && /^spoken-info-(city|weather|news|error)\.webp$/.test(path.basename(publicFile))) {
-      spokenInfoIllustrationBytes += details.size;
+    if (publicFile.startsWith(cerebroGuideRoot) && /^(?:spoken-info-(?:city|weather|news|error)|voice-status-(?:mic|recognition)|filming-group-(?:opt-in|unavailable))\.webp$/.test(path.basename(publicFile))) {
+      copilotIllustrationBytes += details.size;
     }
     const extension = path.extname(publicFile).toLowerCase();
     expect(extension !== ".heic", `Published HEIC original: ${path.relative(publicRoot, publicFile)}`);
     expect(extension !== ".mov", `Published MOV original: ${path.relative(publicRoot, publicFile)}`);
   }
   // The previously published Cerebro page and illustration directory totaled 161,599 bytes.
-  // The visitor and spoken-information guides each add four cropped native screenshots.
+  // The guide adds native voice and filming panels plus two cropped terminal excerpts.
   const cerebroGuideGrowth = Math.max(0, cerebroGuideBytes - 161599);
   expect(visitorIllustrationBytes <= 11 * 1024, "Cerebro visitor greeting illustrations exceed 11 KiB");
-  expect(spokenInfoIllustrationBytes <= 14 * 1024, "Cerebro spoken weather and news illustrations exceed 14 KiB");
-  expect(cerebroGuideGrowth - visitorIllustrationBytes - spokenInfoIllustrationBytes <= 35 * 1024, "Cerebro operator guide additions exceed 35 KiB excluding visitor and spoken-information illustrations");
+  expect(copilotIllustrationBytes <= 24 * 1024, "Cerebro voice and filming guide illustrations exceed 24 KiB");
+  expect(cerebroGuideGrowth - visitorIllustrationBytes - copilotIllustrationBytes <= 43 * 1024, "Cerebro operator guide additions exceed 43 KiB excluding visitor, voice and filming illustrations");
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.

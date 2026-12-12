@@ -13,7 +13,7 @@ Address ROB by voice while Cerebro runs on the robot Mac. The Copilot window is 
 
 The December 10, 2026 development build opens **ChatGPT Copilot** at launch. Under **Autonomous camera**, Cerebro can take the first turn. It sends a recent front-camera still to GPT-6.2 Astra through the signed-in Codex account, speaks a short observation or question, and listens for a reply. To measure one image before starting ongoing observations, see [Test one front-camera frame](#test-one-front-camera-frame).
 
-1. **Choose the task and allocation.** In **% of remaining Codex credits**, enter a whole number from 1 to 100. A blank task tells Cerebro to observe and talk while stationary. Enter a task to let Astra propose supported native head, arm, gripper, torso or base operations. The existing motion readback, filming cue, hardware interlocks and Robot Stop apply. Select **Start now** to begin. Ordinary manually initiated Copilot conversations remain available without an autonomous allocation.
+1. **Choose the task and allocation.** In **% of remaining Codex credits**, enter a whole number from 1 to 100. A blank task tells Cerebro to observe and talk while stationary. Enter a task to let Astra propose supported native head, arm, gripper, torso or base operations. The motion readback, hardware interlocks and **Robot Stop** apply. Filming announcements are optional. Select **Start now** to begin. Ordinary manually initiated Copilot conversations remain available without an autonomous allocation.
 
 {{< figure src="/guides/cerebro-copilot/credit-setup.webp" link="/guides/cerebro-copilot/credit-setup.webp" alt="The native Autonomous camera controls show a task, a percentage field, Start now, Start next launch and End allocation." caption="Enter your own percentage. The 2% allocation and card task are synthetic examples in the earlier development panel. The updated controls appear under Test one front-camera frame." >}}
 
@@ -81,11 +81,21 @@ Copilot uses the robot’s front-facing Luxonis camera for visual questions and 
 
 On the robot Mac, sign in to Codex with the ChatGPT account you intend to use. In Terminal, `codex login status` shows the current sign-in method. If sign-in is required, run `codex login` and complete the ChatGPT sign-in. The account must have access to Astra.
 
-For a motion request, open **Cerebro → Settings… → Astra Copilot**. Enter the exact name of an existing iMessage group in **Filming group** and select **Verify Group**. Choose a unique group name with at least two participants. Allow Cerebro to control Messages when macOS asks. If previously denied, check **System Settings → Privacy & Security → Automation → Cerebro → Messages**. Verification pins that group on the robot Mac for future filming notices.
-
 Choose **Open Astra Copilot** or **Window → ChatGPT Copilot** to see the current voice state and typed conversation. The main window’s **Main AI** transcript shows spoken requests and replies. You can give commands without using the window.
 
-{{< figure src="/guides/cerebro-copilot/settings.webp" link="/guides/cerebro-copilot/settings.webp" alt="The Astra Copilot settings show the Filming group field, Verify Group button and confirmation for the synthetic Workshop Demo group." caption="The Settings tab verifies the filming group and opens the Copilot window. The example group is synthetic." >}}
+#### Choose filming announcements
+
+1. Open **Cerebro → Settings… → Astra Copilot**. **Announce filming before motion** starts off, including on Macs with a saved filming group. Leave it cleared for quiet Copilot movements. The Mac remembers the setting.
+
+{{< figure src="/guides/cerebro-copilot/settings.webp" link="/guides/cerebro-copilot/settings.webp" alt="Astra Copilot settings show the Announce filming before motion checkbox cleared and the filming group controls disabled." caption="The default setting skips the spoken filming cue and group message. This isolated settings panel uses an empty group field." >}}
+
+2. To hear and send a filming notice before a Copilot movement, select **Announce filming before motion**. Enter the exact name of an existing iMessage group with at least two participants in **Filming group** and choose **Verify Group**. With a verified destination, Cerebro sends the movement notice to that group and speaks it aloud before dispatch.
+
+{{< figure src="/guides/cerebro-copilot/filming-group-opt-in.webp" link="/guides/cerebro-copilot/filming-group-opt-in.webp" alt="Announce filming before motion is selected. The Filming group field contains Workshop Demo and the panel confirms verification." caption="With announcements enabled, the operator can verify the group. This isolated example uses a synthetic group and simulated verification." >}}
+
+3. If verification fails, check the group name and **System Settings → Privacy & Security → Automation → Cerebro → Messages**. Clear **Announce filming before motion** to turn off both notices. Spoken movement approval, hardware checks and **Robot Stop** still apply.
+
+{{< figure src="/guides/cerebro-copilot/filming-group-unavailable.webp" link="/guides/cerebro-copilot/filming-group-unavailable.webp" alt="With announcements on, group verification reports a problem with the group name or Messages Automation permission." caption="If verification fails, check the exact group name and the Mac’s Messages Automation permission. This isolated example simulates a failed check." >}}
 
 ### Set up voice input on this Mac
 
@@ -132,7 +142,7 @@ If **Voice commands** shows **Waiting for local microphone input**, check the se
 
 {{< figure src="/guides/cerebro-copilot/spoken-info-news.webp" link="/guides/cerebro-copilot/spoken-info-news.webp" alt="Voice commands shows a sample headline prefixed with BBC News." caption="ROB names the publisher when he reads a headline. This fixture contains an invented headline." >}}
 
-4. **If the lookup fails,** listen to ROB’s explanation or read **Voice commands**. If the place could not be found, ask again with a more specific city or postal code. If the provider is unavailable, retry later. If no words appeared in **Main AI**, use [voice setup and recovery](#set-up-voice-input-on-this-mac).
+4. **If the lookup fails,** listen to ROB’s explanation or read **Voice commands**. If the place could not be found, ask again with a more specific city or postal code. If the provider is unavailable, retry later. If no words appeared in **Main AI**, [check the silent voice request](#check-a-silent-voice-request).
 
 {{< figure src="/guides/cerebro-copilot/spoken-info-error.webp" link="/guides/cerebro-copilot/spoken-info-error.webp" alt="Voice commands says the weather provider returned HTTP status 503." caption="This simulated provider outage shows where ROB explains a failed lookup." >}}
 
@@ -172,6 +182,20 @@ In a December 11 workshop check, a single pan command shifted 57 stationary back
 
 To type instead, enter the request in **Command** and choose **Send to Astra** or press **Command-Return**. Codex may supply the user-wide instructions configured for that macOS account. Review those instructions for private material before using this connection.
 
+#### Check a silent voice request
+
+1. **Check the app first.** Open **Window → ChatGPT Copilot** and read **Voice commands**. When ROB is quiet, say **“Rob, what’s the weather?”** Check **Main AI** in the main window for the accepted request. If it is missing, check the microphone and recognition separately.
+
+2. **Compare two status readings.** In Terminal on the robot Mac, from the Cerebro checkout, run `python3 Scripts/cerebro-agent.py status | jq .copilotVoiceInput` before and immediately after speaking. This read-only status contains levels, event ages and classifications. It omits the recorded sound and the words people said. Ages are milliseconds, and −1 means the event has not occurred since launch. A fresh microphone buffer gives a numeric `tap_rms_dbfs`; a missing or stale level shows `null`. If `tap_last_signal_age_ms` stays old, check the selected device and input level in **System Settings → Sound → Input**. The signal clock restarts when any channel reaches −45 dBFS.
+
+{{< figure src="/guides/cerebro-copilot/voice-status-mic.webp" link="/guides/cerebro-copilot/voice-status-mic.webp" alt="Status excerpt shows recent microphone frames, a signal 15 milliseconds ago and a level of −32 dBFS." caption="This synthetic microphone reading crossed the signal threshold. Background sound can do that too." >}}
+
+3. **Look for a final result.** Compare `asr_last_partial_age_ms` and `asr_last_final_age_ms` with the time you spoke. Cerebro gives an unfinished phrase a little longer while sound continues. Only a final result goes to the request handler. A recent `asr_last_final_kind` of `starts_with_name` means the recognizer heard a wake phrase at the beginning. `asr_last_addressed_final_age_ms` tracks that event even if a later result replaces it. In standby, `no_leading_name` means the recognized phrase would leave ROB waiting. Try saying **“Rob”** on its own and listen for **“Listening.”**
+
+{{< figure src="/guides/cerebro-copilot/voice-status-recognition.webp" link="/guides/cerebro-copilot/voice-status-recognition.webp" alt="Status excerpt shows a final result 320 milliseconds ago, classified no_leading_name, and no addressed final since launch." caption="In this synthetic example Apple returned a final result. In standby these opening words would keep the conversation closed." >}}
+
+4. **Check for an interruption.** A final kind of `none` means no final has arrived. `during_output` means it overlapped ROB’s own speech or the brief interval afterward. Wait for the reply to finish. The top-level `copilotMicrophoneReady` in the full `status` output shows when normal conversation can resume. If microphone levels change but recognition stays silent, compare `asr_last_error_age_ms` with the attempt. Give support the error domain and code if the times match. The latest recognition events survive a recognizer restart and clear when Cerebro quits.
+
 #### Save camera power or put the Mac to sleep
 
 Give these commands aloud at the robot microphone. Start with **“Rob”** or **“Hey Rob”** and give the power command in the same utterance. For Mac sleep, you can also wake ROB first and give the sleep command after its listening cue. Cerebro handles these requests on the Mac. The command and the current camera picture stay out of the Astra turn. If a hologram recorder has exclusive use of the microphone, give the command after microphone input returns.
@@ -208,17 +232,17 @@ Cerebro keeps text from up to six recent exchanges, condensed text from up to tw
 
 ### 3. Use the result to choose an action
 
-**1. Describe the view you want.** Say **“Turn your head around as far as you can.”** Astra reads the actual neck status and chooses up to four pan positions relative to where the head starts. The available travel changes with lower-neck posture. Cerebro fits the sequence to the current envelope and removes repeated targets. For head-only pan, it gives the filming notice and can proceed without asking for approval. A request for a full turn can result in a much smaller one. To ask about the result, say “How far did you command the head to turn?”
+**1. Describe the view you want.** Say **“Turn your head around as far as you can.”** Astra reads the actual neck status and chooses up to four pan positions relative to where the head starts. The available travel changes with lower-neck posture. Cerebro fits the sequence to the current envelope and removes repeated targets. A spoken head-only pan can proceed without a separate approval. Cerebro gives a filming notice if you enabled it. A request for a full turn can result in a much smaller one. To ask about the result, say “How far did you command the head to turn?”
 
 {{< figure src="/guides/cerebro-copilot/response.webp" link="/guides/cerebro-copilot/response.webp" alt="The Copilot transcript shows an example head command and the available travel from its starting posture." caption="The fixture has six degrees available to the left and eleven to the right. Ask for status to hear the range on your robot." >}}
 
 **2. Talk and ask for attention.** Say **“Hey Rob”**, then **“Look at me”** or **“Say hello to Sam.”** ROB can speak to a person you name and use its pan axis to participate in the conversation. A spoken challenge is unnecessary for either. The name comes from the conversation. A visible head alone does not tell ROB who spoke.
 
-With the front camera available, local vision looks for a visible head or a visually interesting area. During a conversation ROB can start a camera-only attention interval when the head and recent local observation are ready. A bare **“Hey Rob”** gets an immediate **“Listening.”** Give your request. If you ask for attention, ROB can start it during that turn. After an ordinary social reply, it can begin attending automatically when the camera and head are ready. A filming notice announces each camera sequence in the configured group and aloud. An attention interval already in progress continues when you ask again.
+With the front camera available, local vision looks for a visible head or a visually interesting area. During a conversation ROB can start a camera-only attention interval when the head and recent local observation are ready. A bare **“Hey Rob”** gets an immediate **“Listening.”** Give your request. If you ask for attention, ROB can start it during that turn. After an ordinary social reply, it can begin attending automatically when the camera and head are ready. With **Announce filming before motion** enabled, ROB announces each new camera sequence in the verified group and aloud. An attention interval already in progress continues when you ask again.
 
 {{< figure src="/guides/cerebro-copilot/awareness.webp" link="/guides/cerebro-copilot/awareness.webp" alt="Main AI shows a greeting to Sam and an example spoken request for camera attention. ROB acknowledges that the controller is simulated." caption="These Main AI message bubbles replay a test conversation. Astra greeted Sam, then requested camera attention. Both exchanges used the local room description and sent zero images." >}}
 
-Within an interval, fresh front-camera observations guide small turns toward one visible head, a visual detail or a less-observed sector. Each interval covers up to 45 seconds and eight degrees on either side of the starting pan. When several people are visible or the head position is uncertain, ROB holds its gaze. A stale camera frame, another controller taking the head or the end of the conversation ends attention. If you give a new request while the filming notice is still pending, the new turn takes precedence. Ordinary conversation still works with the arms offline and the RPLidar powered off. A head request keeps the base parked.
+Within an interval, fresh front-camera observations guide small turns toward one visible head, a visual detail or a less-observed sector. Each interval covers up to 45 seconds and eight degrees on either side of the starting pan. When several people are visible or the head position is uncertain, ROB holds its gaze. A stale camera frame, another controller taking the head or the end of the conversation ends attention. If you enabled announcements and give a new request while a filming notice is pending, the new turn takes precedence. Ordinary conversation still works with the arms offline and the RPLidar powered off. A head request keeps the base parked.
 
 **3. Ask which parts can help.** Say **“Which parts can you use for this task?”** Astra can inspect the physical left and right arms and grippers, treads, torso yaw, neck pan, lower neck and upper neck. A native status reply describes the movement available now. For ordinary conversation ROB assumes the camera is level and the neck upright when describing its viewpoint. This is an operating assumption. A measured pose or calibrated tilt needs separate evidence. A motor listed in the inventory still needs the feedback, calibration and clearance of its own routine.
 
@@ -246,9 +270,9 @@ Ask “Preview the can pour” for a ghost rehearsal using the saved example sce
 
 ### 4. Approve a task movement
 
-For an arm task, torso turn, base roam or a three-axis head framing task, listen to the complete proposed movement and its fresh two-word challenge. A head pan or attention interval from the open voice conversation uses the filming notice directly. Typed movement requests retain their spoken review. When ROB finishes the readback and is listening for your decision, say **“ROB approve”** followed by both words you just heard. To decline, say **“ROB cancel.”** You have 15 seconds once listening opens. A mismatched approval, cancellation or timeout consumes the challenge. Make a fresh request to receive new words. The example in the illustration applies only to that proposal.
+For an arm task, torso turn, base roam or a three-axis head framing task, listen to the complete proposed movement and its fresh two-word challenge. A head-only pan or attention interval from the open voice conversation can start without a spoken approval. Typed movement requests retain their spoken review. When ROB finishes the readback and is listening for your decision, say **“ROB approve”** followed by both words you just heard. To decline, say **“ROB cancel.”** You have 15 seconds once listening opens. A mismatched approval, cancellation or timeout consumes the challenge. Make a fresh request to receive new words. The example in the illustration applies only to that proposal.
 
-After approval, Cerebro sends the filming notice to the configured robot Messages group, speaks the same cue, then rechecks the operation before dispatch. Only the action-specific notice is sent to the pinned group. If Messages cannot accept the notice, the motion request stops. Messages acceptance records the outgoing send. Check the conversation for delivery status.
+After approval, Cerebro rechecks the operation before dispatch. If you enabled [filming announcements](#choose-filming-announcements), Cerebro first sends the action-specific notice to the verified group and speaks the same cue. If the enabled notice fails, the motion request stops. The Messages conversation shows the delivery status.
 
 {{< figure src="/guides/cerebro-copilot/proposal.webp" link="/guides/cerebro-copilot/proposal.webp" alt="The Voice commands panel shows a synthetic five-degree left torso turn and its spoken challenge." caption="Listen to the complete proposal. Confirm the movement and its ending position before speaking the requested phrase." >}}
 
@@ -256,7 +280,7 @@ After approval, Cerebro sends the filming notice to the configured robot Message
 
 {{< figure src="/guides/cerebro-copilot/voice-closed.webp" link="/guides/cerebro-copilot/voice-closed.webp" alt="The Voice commands panel confirms that the synthetic review closed with no dispatch." caption="The fixture declined the proposal. A new request starts a fresh review." >}}
 
-For a separate spoken pan request, ROB can report the commanded angle in **Main AI** after the filming cue. For a typed pan request, the Copilot window still opens the spoken review and shows **Camera head · commanded** when the targets have been sent. Ask for a fresh view if the task depends on what the camera actually sees.
+For a separate spoken pan request, ROB can report the commanded angle in **Main AI** after dispatch. For a typed pan request, the Copilot window still opens the spoken review and shows **Camera head · commanded** when the targets have been sent. Ask for a fresh view if the task depends on what the camera actually sees.
 
 {{< figure src="/guides/cerebro-copilot/pan-commanded.webp" link="/guides/cerebro-copilot/pan-commanded.webp" alt="The synthetic Main AI conversation shows ROB reporting a commanded 11-degree pan and the lack of shaft feedback." caption="The guide fixture supplies this example response. No servo command was sent during the capture." >}}
 
@@ -297,6 +321,8 @@ Separate fixtures verified local pan limits, camera framing, visibility, session
 In a separate two-turn test with a real signed-in Astra session and simulated robot tools, the first pickup request returned a moved can and no grasp. After the operator changed the instruction, Astra requested a new workspace search. The fixture returned one unverified candidate. Physical pickup, base motion and liquid transfer require separate hardware verification.
 
 ### Screenshot provenance
+
+December 11, 2026 speech diagnostics. The two terminal excerpts show output from Cerebro’s status command with a simulated local bridge response. Both examples use invented microphone and recognition readings. The filming illustrations use the native Astra Copilot settings panel with simulated group verification.
 
 Spoken weather, publisher headlines and direct “Rob” address · December 11, 2026 development build. The examples use Cerebro’s native Copilot window. Weather, news and provider-error screens use synthetic provider responses. The greeting, close and retry screens show the revised local speech states.
 
