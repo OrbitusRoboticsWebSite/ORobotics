@@ -55,3 +55,7 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+.cerebro-copilot-guide .head-tracking-control img {
+  max-width: 139px;
+}

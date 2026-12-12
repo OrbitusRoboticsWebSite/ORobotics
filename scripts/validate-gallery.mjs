@@ -928,6 +928,7 @@ async function main() {
   let publicBytes = 0;
   let libertyGuideBytes = 0;
   let cerebroGuideBytes = 0;
+  let visitorIllustrationBytes = 0;
   const cerebroGuideRoot = path.join(publicRoot, "guides", "cerebro-copilot") + path.sep;
   const cerebroProductPage = path.join(publicRoot, "products", "cerebro", "index.html");
   const libertyGuideRoot = path.join(publicRoot, "guides", "deus-ex-tribute") + path.sep;
@@ -936,14 +937,18 @@ async function main() {
     publicBytes += details.size;
     if (publicFile.startsWith(libertyGuideRoot)) libertyGuideBytes += details.size;
     if (publicFile === cerebroProductPage || publicFile.startsWith(cerebroGuideRoot)) cerebroGuideBytes += details.size;
+    if (publicFile.startsWith(cerebroGuideRoot) && /^social-(greeting-control|greeting-spoken|head-tracking|neck-startup)\.webp$/.test(path.basename(publicFile))) {
+      visitorIllustrationBytes += details.size;
+    }
     const extension = path.extname(publicFile).toLowerCase();
     expect(extension !== ".heic", `Published HEIC original: ${path.relative(publicRoot, publicFile)}`);
     expect(extension !== ".mov", `Published MOV original: ${path.relative(publicRoot, publicFile)}`);
   }
   // The previously published Cerebro page and illustration directory totaled 161,599 bytes.
-  // Only growth in those two paths can use the camera comparison guide allowance.
+  // Keep the four visitor screenshots and the associated operator instructions within the Copilot guide allowance.
   const cerebroGuideGrowth = Math.max(0, cerebroGuideBytes - 161599);
-  expect(cerebroGuideGrowth <= 24 * 1024, "Cerebro camera guide additions exceed 24 KiB");
+  expect(visitorIllustrationBytes <= 11 * 1024, "Cerebro visitor greeting illustrations exceed 11 KiB");
+  expect(cerebroGuideGrowth - visitorIllustrationBytes <= 29 * 1024, "Cerebro camera and visitor guide additions exceed 29 KiB excluding visitor illustrations");
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.
