@@ -70,5 +70,21 @@
   "44-redagent-teardown-visibility.png": [
     1332,
     1084
+  ],
+  "45-network-watch.png": [
+    700,
+    447
+  ],
+  "46-network-failure.png": [
+    700,
+    474
+  ],
+  "47-network-recovery.png": [
+    700,
+    501
+  ],
+  "48-cerebro-viper.png": [
+    840,
+    380
   ]
 }

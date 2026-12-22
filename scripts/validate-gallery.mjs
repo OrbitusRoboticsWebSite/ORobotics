@@ -958,7 +958,8 @@ async function main() {
   expect(visitorIllustrationBytes <= 28 * 1024, "Cerebro visitor greeting and conversation illustrations exceed 28 KiB");
   expect(copilotIllustrationBytes <= 68 * 1024, "Cerebro voice, filming and privacy guide illustrations exceed 68 KiB");
   expect(transcriptIllustrationBytes <= 20 * 1024, "Cerebro Main AI transcript illustrations exceed 20 KiB");
-  expect(cerebroGuideGrowth - visitorIllustrationBytes - copilotIllustrationBytes - transcriptIllustrationBytes <= 64 * 1024, "Cerebro operator guide additions exceed 64 KiB excluding individually budgeted illustrations");
+  // The read-only Network watch walkthrough adds about 3 KiB to the Cerebro page.
+  expect(cerebroGuideGrowth - visitorIllustrationBytes - copilotIllustrationBytes - transcriptIllustrationBytes <= 67 * 1024, "Cerebro operator guide additions exceed 67 KiB excluding individually budgeted illustrations");
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.

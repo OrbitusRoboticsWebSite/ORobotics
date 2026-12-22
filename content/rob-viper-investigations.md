@@ -2,7 +2,7 @@
 title: "ROB Viper and RedAgent evidence walkthrough"
 url: "/products/rob-viper/investigations/"
 type: "viper-walkthrough"
-description: "Controlled Orbi-WAN/AT&T-gateway remediation evidence plus nineteen guided workflows covering interface-bound path measurement and passive Wi-Fi teardown review."
+description: "Set up spoken network alerts, review connection history and follow illustrated ROB Viper and RedAgent workflows for investigating network problems."
 draft: false
 ---
 

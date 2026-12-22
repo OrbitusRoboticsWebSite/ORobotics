@@ -12,6 +12,7 @@
       <div class="product-detail__actions">
         <a class="product-detail__primary" href="https://github.com/RudyAramayo/Cerebro" target="_blank" rel="noopener noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
         <a href="#chatgpt-copilot">Use ChatGPT Copilot <span aria-hidden="true">↓</span></a>
+        <a href="#viper-companion">Check network status <span aria-hidden="true">↓</span></a>
         <a href="#cerebro-perception">Tour every subsystem <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -153,6 +154,35 @@
     <article><b>0.8 m</b><span>Forward obstacle threshold</span></article>
     <article><b>0.09–0.14</b><span>Deliberately small social-roam tread values</span></article>
     <article><b>82%</b><span>Zone-radius return threshold</span></article>
+  </section>
+
+  <section id="viper-companion" class="product-chapter cerebro-copilot-guide" aria-labelledby="viper-companion-title">
+    <header class="product-chapter__intro">
+      <p class="product-detail__eyebrow">Cerebro 6.0 development build · December 21, 2026</p>
+      <h2 id="viper-companion-title">Check the robot’s connection</h2>
+    </header>
+    <p><a href="{{ "products/rob-viper/guide/" | relURL }}#hear-network-alerts">Set up spoken alerts in ROB Viper</a> before operating without a display. Viper’s background agent works while the user stays signed in and the Mac is awake, even with Cerebro closed. Cerebro displays Viper’s latest report. The native System Services examples below use simulated readings.</p>
+    <h3>1. Open System Services</h3>
+    <p>Choose <strong>Window → Service Status…</strong> or the brain icon. Under <strong>Connections</strong>, expand <strong>ROB Viper</strong> with the disclosure triangle. Check <strong>Speech</strong>, <strong>Interface</strong> and <strong>Age</strong>. An online result applies to this Mac’s current network path.</p>
+    <figure>
+      {{ $online := "guides/cerebro-network-watch/cerebro-viper-online.png" | relURL }}
+      <a href="{{ $online }}"><img src="{{ $online }}" width="840" height="380" alt="An expanded ROB Viper card shows Healthy, Network Online, Speech On and a four-second-old sample." loading="lazy"></a>
+      <figcaption>Simulated connection. The gateway replied and DNS resolved. Select the image for full size.</figcaption>
+    </figure>
+    <h3>2. Read the failed check</h3>
+    <p>If you see <strong>Internet down</strong> with <strong>Gateway Replied</strong>, the Mac could still reach its gateway. Compare the time with a wired computer or router log to see which other devices were affected.</p>
+    <figure>
+      {{ $failed := "guides/cerebro-network-watch/cerebro-viper-internet.png" | relURL }}
+      <a href="{{ $failed }}"><img src="{{ $failed }}" width="840" height="380" alt="The ROB Viper card shows Unavailable and Internet down with a recent gateway reply." loading="lazy"></a>
+      <figcaption>Simulated failure. Both public connection attempts failed while the gateway responded.</figcaption>
+    </figure>
+    <h3>3. Check the report age</h3>
+    <p><strong>Unknown</strong> with <strong>Stale</strong> means there has been no fresh report within 45 seconds. Verify the background agent and <strong>Preferences… → Network watch</strong> in Viper. Return to Cerebro and select <strong>Refresh</strong> to reread the report. Refresh leaves monitoring and speech settings unchanged.</p>
+    <figure>
+      {{ $stale := "downloads/rob-viper/manual/screenshots/48-cerebro-viper.png" | relURL }}
+      <a href="{{ $stale }}"><img src="{{ $stale }}" width="840" height="380" alt="Cerebro shows Unknown and Stale for a ROB Viper report aged one minute and thirty-four seconds." loading="lazy"></a>
+      <figcaption>Simulated monitoring gap. The old sample cannot establish the current connection state.</figcaption>
+    </figure>
   </section>
 
   <section class="product-chapter">

@@ -1,15 +1,28 @@
 ---
-title: "ROB Viper user manual and RedAgent inventory guide"
+title: "ROB Viper user manual and RedAgent guide"
 url: "/products/rob-viper/guide/"
-description: "ROB Viper 0.8.1 (19): illustrated investigations, RedAgent path/Wi-Fi evidence workflows, and the final Orbi-WAN/AT&T-gateway remediation record."
+description: "Set up spoken network alerts in ROB Viper, check connection history in the development build and use RedAgent to investigate specific paths and Wi-Fi captures."
 draft: false
 ---
 
-Updated December 7, 2026 for **ROB Viper 0.8.1 (19)**. The installed development build includes binary review, local network discovery and investigation orchestration. RedAgent development source now also includes an interface-bound macOS network-quality runner and passive saved-capture teardown assessment. These additions are **development-source workflows, not a public Viper or RedAgent release**. The Viper app remains a **development preview; public production installer pending**.
+Updated December 21, 2026 for **ROB Viper 0.8.1 (19)**. The development build adds [spoken network alerts](#hear-network-alerts) for Macs that run without a display. Viper’s background agent handles the checks and speech. Cerebro is optional. A public production installer remains pending.
 
-[Start the illustrated walkthrough](/products/rob-viper/investigations/) — nineteen workflows with eighteen unique workflow screenshots covering binary review, Codex sharing settings, device identity, scoped plans, evidence recovery, bound path measurement and capture-scoped Wi-Fi teardown review.
+[Open the illustrated walkthrough](/products/rob-viper/investigations/) for network monitoring, binary review, Codex sharing settings, device identity, investigation plans, recovery, interface-bound speed tests and Wi-Fi capture analysis.
 
-[Download the updated 56-page illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+[Download the illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+
+## Hear network alerts
+
+Set up the robot Mac while you can see its display. Leave the account signed in and the Mac awake. Viper’s background agent keeps checking even when you quit both Viper and Cerebro. This development build requires Python 3.9 or later at `/usr/bin/python3`.
+
+1. In **ROB Viper → Preferences… → Menu bar & background scanning**, look for a recent check-in. If needed, choose **Enable background components** and use **Open Login Items…** to approve the agent.
+2. [Open **Preferences… → Network watch**](/products/rob-viper/investigations/#network-watch) and turn on **Monitor this Mac’s network**. Viper checks about every 10 seconds. Under **Confirm trouble after**, choose 2, 3 or 5 consecutive checks. The default is 3.
+3. Enable **Speak status changes** and select **Outages** and **Recovery**. You can also select **DNS failures**, **Slow or partial connections** and **Monitor unavailable**. Choose **Test voice** and listen at the robot. If the panel says **Voice test finished** but you heard nothing, check the Mac’s sound output and volume. Recheck the output after disconnecting a display that carries audio.
+4. [Read the failure state](/products/rob-viper/investigations/#network-failure). **Internet checks failed** means the gateway replied but neither public destination connected. **Network unreachable** means Viper could not confirm the gateway either. A failed name lookup with a working public connection indicates a separate DNS problem.
+5. [Check recovery](/products/rob-viper/investigations/#network-recovery) after two consecutive healthy samples. Choose **Show history in Finder** and compare the recorded UTC times with a second device or router log. Gaps longer than 45 seconds indicate missing observations. A sleeping Mac or stopped agent cannot announce its own absence.
+6. In Cerebro, open [System Services → Connections → ROB Viper → Show details](/products/rob-viper/investigations/#cerebro-viper) for a read-only view. A missing or stale report shows **Unknown**. [Compare the three Cerebro examples](/products/cerebro/#viper-companion) and return to Viper to check its agent and settings.
+
+The monitor follows the Mac’s default IPv4 path, which can be Ethernet, Wi-Fi or a tunnel. An IPv6-only network falls outside these checks. A wired Mac may still depend on a mesh satellite’s wireless backhaul. Other clients can lose connectivity while this Mac stays online. Read [what the checks send and store](/products/rob-viper/privacy/#network-alert-privacy).
 
 The workflows below describe earlier scanner and inventory features. Use the current [RedAgent pilot](/r/#inventory) for its **Installed apps** workflow; Viper development features and RedAgent distribution are separate.
 

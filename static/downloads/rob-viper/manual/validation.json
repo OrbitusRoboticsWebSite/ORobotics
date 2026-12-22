@@ -1,15 +1,22 @@
 {
-  "pages": 56,
-  "native_screenshots": 43,
-  "bookmarks": 56,
-  "contents_links": 54,
+  "pages": 60,
+  "native_screenshots": 47,
+  "bookmarks": 60,
+  "contents_links": 58,
   "external_links": 8,
   "text_bounds": "passed",
   "layout_overlap": "passed",
   "source_hashes": "passed",
-  "pdf_sha256": "f3da477cb65a6b3bcc2097fb2e6da3296fb6625469826cdc7195841d37ef7138",
-  "pdf_bytes": 5813100,
-  "visual_review": "All 56 pages rendered from the final PDF hash and inspected. No clipping, overlap, broken images or unreadable glyphs were observed. The updated contents page and final controlled-remediation page were also inspected at source resolution. Canonical website browser inspection belongs to the separate publication workflow.",
+  "pdf_sha256": "49ed5abe5ed18b0a688d71f13d70707fda8e85ba520583121fd00b2af6475427",
+  "pdf_bytes": 5025170,
+  "visual_review": "All 60 pages rendered with Poppler at a 1500-pixel long edge and inspected. The final render preserved 56 previously inspected pages byte for byte. Pages 18-21 were rechecked after excluding historical local paths. Pages 37-40 and their four original synthetic panels were reviewed for legibility and completeness. No clipping, overlap or broken images observed.",
+  "network_watch": {
+    "edition": "2026-12-21",
+    "offline_probe_tests_passed": 13,
+    "synthetic_panels": 4,
+    "illustrated_workflows": 23,
+    "unique_feature_images": 22
+  },
   "focused_swift_tests": {
     "executed": 44,
     "skipped": 5,
@@ -24,5 +31,5 @@
     "failures": 0,
     "source_commit": "SignalAtlas 041182c"
   },
-  "capture_generator": "Final opt-in Viper fixture generator passed. RedAgent views use the actual native UI with TEST-NET fields and synthetic saved captures. No live probes, WAN speed run, Wi-Fi transmission, specimen execution or model request was invoked for the screenshots."
+  "capture_generator": "Viper SwiftUI panels show synthetic online, outage and recovery records. The Cerebro AppKit view shows a synthetic stale report. Earlier RedAgent views use TEST-NET fields and generated captures. The screenshots required no live outage, speed test, specimen execution or model request."
 }

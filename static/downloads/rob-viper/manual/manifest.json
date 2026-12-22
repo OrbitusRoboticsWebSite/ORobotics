@@ -1,8 +1,8 @@
 {
   "manual": "ROB Viper 0.8.1 (19)",
-  "edition_date": "2026-12-07",
-  "feature_source_commit": "SignalAtlas 041182c; Viper 821dda4",
-  "pages": 56,
+  "edition_date": "2026-12-21",
+  "feature_source_commit": "Viper 7a74636 and Cerebro 62fa59e. Earlier workflows use SignalAtlas 041182c and Viper 821dda4.",
+  "pages": 60,
   "screenshots": [
     {
       "file": "27-binary-settings.png",
@@ -147,12 +147,44 @@
         1084
       ],
       "sha256": "18e6cd0ae2c933fa18acd40ad44cced4e0a3dd310faaff147abed11716f8d883"
+    },
+    {
+      "file": "45-network-watch.png",
+      "pixels": [
+        700,
+        447
+      ],
+      "sha256": "a35d7cde1ce64cec30021db803b619f31d22714e935d51c265b1787287d52bf7"
+    },
+    {
+      "file": "46-network-failure.png",
+      "pixels": [
+        700,
+        474
+      ],
+      "sha256": "1157e075593eb8c6c26c75402ce6dc7b39a38d82320c76ae4f9d36528e601605"
+    },
+    {
+      "file": "47-network-recovery.png",
+      "pixels": [
+        700,
+        501
+      ],
+      "sha256": "a6eae781328cd0b5eef0e70df202b265b19ef710bc9be31d941b5e9b5c8916bb"
+    },
+    {
+      "file": "48-cerebro-viper.png",
+      "pixels": [
+        840,
+        380
+      ],
+      "sha256": "4feac8cca0f9359b54a15cb1142070d156f36eaa0445750c6ded2c8c8e35f22e"
     }
   ],
-  "capture_notes": "Native Viper UI, November 6 and 10, 2026; November 19 Viper feature panels use clearly labeled synthetic fixtures rendered from production SwiftUI components. December 7 RedAgent screenshots show the actual native UI with documentation-only synthetic values and synthetic saved captures. No live scan, model call, policy mutation, WAN speed run or Wi-Fi transmission was invoked for those captures. Legacy captures are historical examples; current tools and library captures are labeled. Selected scope uses harmless fixtures. Crops are labeled. No pixels were fabricated. Network records are historical, filtering remained OFF. No enforcement or schedule was enabled.",
-  "pdf_sha256": "f3da477cb65a6b3bcc2097fb2e6da3296fb6625469826cdc7195841d37ef7138",
+  "capture_notes": "November 6 and 10, 2026 native Viper captures are historical examples. Crops are labeled. The December 21 Viper and Cerebro panels show native SwiftUI and AppKit controls with synthetic network states. November 19 Viper panels use synthetic collectors and illustrative binary decisions. The December 7 RedAgent views use documentation addresses and synthetic packet captures. Producing these images required no live outage, speed test, policy change or model request.",
+  "pdf_sha256": "49ed5abe5ed18b0a688d71f13d70707fda8e85ba520583121fd00b2af6475427",
   "pdf_file": "ROB-Viper-User-Manual-0.8.1-build19.pdf",
-  "pdf_bytes": 5813100,
-  "pdf_image_count": 43,
-  "description": "Published 18 guided-workflow screenshots; PDF includes 25 earlier historical images and the final controlled-remediation record."
+  "pdf_bytes": 5025170,
+  "pdf_image_count": 47,
+  "description": "The web walkthrough includes 22 guided screenshots. The PDF also preserves 25 earlier images."
 }

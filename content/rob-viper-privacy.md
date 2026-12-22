@@ -39,6 +39,18 @@ The CVE library retrieves public records from NVD and official CVE publisher dat
 
 Prepare RedAgent test exports a local plan, a SHA-256-pinned application index and instructions. Preparation does not inspect a host. A compatible RedAgent collector runs locally on the explicitly named computer and retains installed metadata, candidate CVEs, coverage gaps and integrity receipts in a private case folder. It does not upload that inventory, execute inventoried apps, run CVE tests or deploy patches. Software names, versions, hostnames and paths may be sensitive; review exports before sharing. A name match needs product/version review, and No index match is not a safety verdict.
 
+## Network alert privacy
+
+In the December 21, 2026 development build, ROB Viper’s per-user background agent checks the Mac’s default IPv4 path while the user is signed in and the Mac is awake. It can continue with the main Viper window and Cerebro closed. Configure [spoken network alerts](/products/rob-viper/guide/#hear-network-alerts) in Viper. Nearby people can hear any announcements.
+
+The sampler checks the local route and interface, pings the gateway when available and attempts TCP connections to `1.1.1.1` and `8.8.8.8` on port 443. The public destinations can see the connection’s source address and timing. The Mac also looks up `example.com` using the system resolver. The cache may answer locally, or the configured resolver may receive the query.
+
+Viper keeps daily JSONL history for up to 14 days in private storage for the signed-in user. Records include UTC times, the interface name, check results, connection timing and confirmed changes. The sampler omits local IP addresses, Wi-Fi names and MAC addresses. **Show history in Finder** opens the history folder. Review the times and status information before sharing a file.
+
+Cerebro reads a local status file to display the latest report. It makes no changes to the agent, preferences or history. Turn off **Speak status changes** in Viper to silence automatic alerts while monitoring continues. Turn off **Monitor this Mac’s network** to stop the checks.
+
+The checks use no AI service and transfer no web content. They measure whether those destinations respond, with no performance load test or Wi-Fi frame capture. Network policies can block individual checks. A gateway that ignores ping can still forward traffic. The monitor cannot establish the cause of a disconnection or the status of another device.
+
 ## RedAgent network-quality and Wi-Fi evidence
 
 The December 7 RedAgent development source adds an interface-bound adapter for Apple’s bundled macOS `networkQuality` command. Preview sends no traffic. An explicitly started run sends bounded upload and download traffic through the selected interface and can transfer hundreds of megabytes. The measurement endpoint sees the resulting connection and source address under its own service behavior. RedAgent retains the exact command, executable hash, raw output, selected interface, any required-local-address presence assertions, pre/post interface and default-route snapshots, and any requested source-bound gateway latency in the private case. `networkQuality` does not select or report the WAN source IP. These records can reveal local interface names, addresses, routes, network labels and gateway information; review them before sharing.
