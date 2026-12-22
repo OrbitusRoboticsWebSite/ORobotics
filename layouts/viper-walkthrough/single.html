@@ -1,11 +1,8 @@
 {{ define "main" }}
-{{ $guide := site.Data.viper_feature_guide }}
+{{ $guide := hugo.Data.viper_feature_guide }}
 {{ $manual := os.ReadFile "static/downloads/rob-viper/manual/manifest.json" | transform.Unmarshal }}
 {{ $workflowCount := len $guide.sections }}
-{{ $imagePaths := newScratch }}
-{{ $imagePaths.Set "items" (slice) }}
-{{ range $guide.sections }}{{ $imagePaths.Add "items" (slice .image) }}{{ end }}
-{{ $screenshotCount := len (($imagePaths.Get "items") | uniq) }}
+{{ $screenshotCount := len hugo.Data.viper_screenshot_dimensions }}
 {{ $css := resources.Get "css/viper-walkthrough.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <main id="main" class="viper-guide">
@@ -13,9 +10,9 @@
 <header class="guide-header">
 <p class="eyebrow">ROB Viper / Guided workflows / {{ $guide.date }}</p>
 <h1>From a question<br>to inspectable evidence.</h1>
-<p class="guide-lede">Verify that Viper records events, set up spoken network alerts, inspect a binary or collect evidence with RedAgent. Follow {{ $workflowCount }} workflows illustrated with {{ $screenshotCount }} screenshots of the Mac interfaces.</p>
-<p class="guide-status"><strong>{{ $guide.edition }} development preview.</strong> The Endpoint Security extension retries denied policy reads at startup. The separate background agent can announce connection changes while you are signed in and the Mac is awake. A public production installer remains pending.</p>
-<div class="guide-actions"><a class="primary" href="#policy-waiting">Check automatic recovery</a><a href="#network-watch">Set up spoken alerts</a><a href="{{ printf "downloads/rob-viper/manual/%s" $manual.pdf_file | relURL }}">Download the illustrated manual</a><a href="{{ "downloads/rob-viper/manual/SHA256SUMS.txt" | relURL }}">Verify SHA-256</a><a href="{{ "downloads/rob-viper/manual/manifest.json" | relURL }}">Image provenance</a><a href="{{ "downloads/rob-viper/manual/validation.json" | relURL }}">Validation record</a><a href="{{ "products/rob-viper/guide/" | relURL }}">Full guide index</a></div>
+<p class="guide-lede">Test this Mac’s Internet speed, set up spoken network alerts, verify event collection or investigate a binary. Follow {{ $workflowCount }} workflows illustrated with {{ $screenshotCount }} screenshots of the Mac interfaces.</p>
+<p class="guide-status"><strong>{{ $guide.edition }} development preview.</strong> The speed test starts only when you choose Run speed test. Wait until calls finish because the traffic can slow other devices. A public production installer remains pending.</p>
+<div class="guide-actions"><a class="primary" href="#speed-ready">Test Internet speed</a><a href="#policy-waiting">Check automatic recovery</a><a href="#network-watch">Set up spoken alerts</a><a href="{{ printf "downloads/rob-viper/manual/%s" $manual.pdf_file | relURL }}">Download the illustrated manual</a><a href="{{ "downloads/rob-viper/manual/SHA256SUMS.txt" | relURL }}">Verify SHA-256</a><a href="{{ "downloads/rob-viper/manual/manifest.json" | relURL }}">Image provenance</a><a href="{{ "downloads/rob-viper/manual/validation.json" | relURL }}">Validation record</a><a href="{{ "products/rob-viper/guide/" | relURL }}">Full guide index</a></div>
 <p class="guide-small">The {{ $manual.pages }}-page PDF includes {{ $manual.pdf_image_count }} images and is {{ lang.FormatNumber 0 $manual.pdf_bytes }} bytes. The web manifest lists the {{ $screenshotCount }} images used in this walkthrough.</p>
 </header>
 <aside class="guide-boundary"><h2>Know what the screenshots demonstrate</h2><p>{{ $guide.capture_notes }}</p><p>Use your own authorized scope. These screenshots do not publish a real host inventory or prove that your services are collecting. Check active service states, timestamps and report coverage.</p></aside>
@@ -24,9 +21,18 @@
 {{ range $index, $step := $guide.sections }}
 <section class="guide-step" id="{{ .key }}" aria-labelledby="title-{{ .key }}">
 <div class="guide-step-heading"><span class="step-number">{{ printf "%02d" (add $index 1) }}</span><div><h2 id="title-{{ .key }}">{{ .title }}</h2><p>{{ .intro }}</p></div></div>
-<figure><a href="{{ printf "downloads/rob-viper/manual/screenshots/%s" .image | relURL }}" aria-label="Open full-resolution screenshot: {{ .title }}">{{ if eq .key "network-layout" }}<div class="guide-shot-crop">{{ end }}{{ $dimensions := index site.Data.viper_screenshot_dimensions .image }}<img{{ with $dimensions }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }} src="{{ printf "downloads/rob-viper/manual/screenshots/%s" .image | relURL }}" alt="{{ with .alt }}{{ . }}{{ else }}ROB Viper {{ $step.title | lower }}: actual interface rendered with synthetic training data{{ end }}" loading="lazy" decoding="async">{{ if eq .key "network-layout" }}</div>{{ end }}</a><figcaption>{{ if eq .key "network-layout" }}Router-controls detail crop. {{ end }}{{ with .caption }}{{ . }}{{ else }}Actual native UI component • synthetic training fixture • November 19, 2026.{{ end }} Select the image for full resolution.</figcaption></figure>
+{{ with .header_image }}
+{{ $header := printf "downloads/rob-viper/manual/screenshots/%s" . | relURL }}
+{{ $size := index hugo.Data.viper_screenshot_dimensions . }}
+<figure>
+  <a href="{{ $header }}"><img src="{{ $header }}" width="{{ index $size 0 }}" height="{{ index $size 1 }}" alt="{{ $step.header_alt }}" loading="lazy" decoding="async"></a>
+  <figcaption>{{ $step.header_caption }} Select the image for full resolution.</figcaption>
+</figure>
+{{ end }}
+<figure><a href="{{ printf "downloads/rob-viper/manual/screenshots/%s" .image | relURL }}" aria-label="Open full-resolution screenshot: {{ .title }}">{{ if eq .key "network-layout" }}<div class="guide-shot-crop">{{ end }}{{ $dimensions := index hugo.Data.viper_screenshot_dimensions .image }}<img{{ with $dimensions }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }} src="{{ printf "downloads/rob-viper/manual/screenshots/%s" .image | relURL }}" alt="{{ with .alt }}{{ . }}{{ else }}ROB Viper {{ $step.title | lower }}: actual interface rendered with synthetic training data{{ end }}" loading="lazy" decoding="async">{{ if eq .key "network-layout" }}</div>{{ end }}</a><figcaption>{{ if eq .key "network-layout" }}Router-controls detail crop. {{ end }}{{ with .caption }}{{ . }}{{ else }}Actual native UI component • synthetic training fixture • November 19, 2026.{{ end }} Select the image for full resolution.</figcaption></figure>
 <ol class="guide-instructions">{{ range .steps }}<li><h3>{{ index . 0 }}</h3><p>{{ index . 1 }}</p></li>{{ end }}</ol>
 <p class="guide-outcome"><strong>Check the outcome.</strong> {{ .outcome }}</p>
+{{ if eq .key "speed-ready" }}<p><a href="{{ "products/signalatlas/workbench/" | relURL }}">Find the speed test in SignalAtlas Workbench →</a></p>{{ end }}
 <a class="back-top" href="#workflow-index">Back to workflow index ↑</a>
 </section>
 {{ end }}

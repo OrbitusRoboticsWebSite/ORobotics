@@ -1,8 +1,8 @@
 {
-  "manual": "ROB Viper 0.8.1 (21)",
-  "edition_date": "2026-12-21",
-  "feature_source_commit": "Viper 0.8.1 build 21 development preview, PolicyRecoveryPanelTests. Network watch uses Viper 7a74636 and Cerebro 62fa59e. Earlier workflows use SignalAtlas 041182c and Viper 821dda4.",
-  "pages": 63,
+  "manual": "ROB Viper 0.8.1 (22)",
+  "edition_date": "2026-12-22",
+  "feature_source_commit": "Viper 0.8.1 build 22 development preview, SpeedTestPanelTests and NetworkWatchTests. Earlier panels use Viper 050c8c6 and 821dda4, Cerebro 62fa59e and SignalAtlas 041182c.",
+  "pages": 66,
   "screenshots": [
     {
       "file": "27-binary-settings.png",
@@ -154,7 +154,7 @@
         700,
         447
       ],
-      "sha256": "a35d7cde1ce64cec30021db803b619f31d22714e935d51c265b1787287d52bf7"
+      "sha256": "80def0a37296f0e2e398f6b619699629d9414d257a74264ed99a9056708091ac"
     },
     {
       "file": "46-network-failure.png",
@@ -162,7 +162,7 @@
         700,
         474
       ],
-      "sha256": "1157e075593eb8c6c26c75402ce6dc7b39a38d82320c76ae4f9d36528e601605"
+      "sha256": "04262dd6fcd790a87db158c96b820ed3ff73d4eb0f7c58d496950ce3ff6f05ae"
     },
     {
       "file": "47-network-recovery.png",
@@ -170,7 +170,7 @@
         700,
         501
       ],
-      "sha256": "a6eae781328cd0b5eef0e70df202b265b19ef710bc9be31d941b5e9b5c8916bb"
+      "sha256": "2df37395870359f803bd9e31112223e1b70377e41ab3a08d7812cc2fddd0ad61"
     },
     {
       "file": "48-cerebro-viper.png",
@@ -203,12 +203,44 @@
         327
       ],
       "sha256": "20042727de49de363b6eb64e74b6cfcae059f5a634ea10f3188961e1eca5e7fa"
+    },
+    {
+      "file": "52-speed-ready.png",
+      "pixels": [
+        640,
+        459
+      ],
+      "sha256": "560314035ec076d9849c36c1cae34b7a1a0bc411ab1161a0cdadeead3bb4c1a8"
+    },
+    {
+      "file": "53-speed-result.png",
+      "pixels": [
+        640,
+        462
+      ],
+      "sha256": "7a73d9de8994066d01c9979c424c45778768de91acf61fe1006c44b8348fd62e"
+    },
+    {
+      "file": "54-speed-incomplete.png",
+      "pixels": [
+        640,
+        495
+      ],
+      "sha256": "2cc3eb48d2e66d1b66fb56a1d8c9ade50a3444290962b9a710098d2eb3b3f5b2"
+    },
+    {
+      "file": "55-speed-header.png",
+      "pixels": [
+        1120,
+        85
+      ],
+      "sha256": "32845ffc4ea8160fdc3dff1e6858040a090f22a5c4a6aa815e173356266a6e65"
     }
   ],
-  "capture_notes": "November 6 and 10, 2026 native Viper captures are historical examples. Crops are labeled. The December 21 Viper and Cerebro panels show native controls with synthetic policy and network states. November 19 Viper panels use synthetic collectors and illustrative binary decisions. December 7 RedAgent views use documentation addresses and synthetic packet captures. Creating these images required no live outage, speed test, policy change or model request.",
-  "pdf_sha256": "20c0523aef54629ea042f91c05df81421996ca5d36a0641280998c4d2f39e308",
-  "pdf_file": "ROB-Viper-User-Manual-0.8.1-build21.pdf",
-  "pdf_bytes": 5154411,
-  "pdf_image_count": 50,
-  "description": "The web walkthrough includes 25 guided screenshots. The PDF also preserves 25 earlier images."
+  "capture_notes": "November 6 and 10, 2026 native Viper captures are historical examples. Crops are labeled. December 22 Viper screenshots use native views with synthetic speed and network data. December 21 policy and Cerebro examples are synthetic. December 7 RedAgent views use documentation addresses and synthetic captures. November 19 examples use synthetic collectors and illustrative binary decisions. No live outage, speed test, policy change or model request was needed.",
+  "pdf_sha256": "b04c56058d29f5f034e7611de24785defec690a38c5dfd451149f11678687d78",
+  "pdf_file": "ROB-Viper-User-Manual-0.8.1-build22.pdf",
+  "pdf_bytes": 5363670,
+  "pdf_image_count": 54,
+  "description": "The web walkthrough includes 29 guided screenshots. The PDF also preserves 25 earlier images."
 }

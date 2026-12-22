@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{ $pdf := printf "downloads/signalatlas/%s" .Params.supplement }}
+<main id="main" class="product-hub plist-product atlas-product">
+  {{ partial "product-subnav.html" . }}
+  <header class="plist-product__hero">
+    <div>
+      <p class="product-kicker">SignalAtlas Workbench · Mac</p>
+      <h1>Test your<br><em>Internet speed.</em></h1>
+      <p class="product-hub__lede">Measure download, upload and idle latency on this Mac’s active default IPv4 connection.</p>
+      <p class="atlas-product__status"><strong>Wait until calls and meetings finish.</strong> The test can use substantial data and slow other devices. It only runs when you choose <strong>Run speed test</strong>.</p>
+    </div>
+    <div class="atlas-product__guide">
+      <span>DEVELOPMENT PREVIEW · {{ .Params.edition }}</span>
+      <h2 class="plist-product__name">Mac guide · {{ .Params.edition_date }}</h2>
+      <p>This guide covers the macOS 14+ Workbench preview. The SignalAtlas App Store edition and the GPS companion do not include this test.</p>
+      <nav class="mt-4" aria-label="Speed test steps">
+        {{ range $i, $step := .Params.steps }}<p><a href="#{{ .key }}">{{ add $i 1 }}. {{ .title }}</a></p>{{ end }}
+      </nav>
+      {{ with os.Stat (printf "static/%s" $pdf) }}
+      <div class="app-catalog__actions">
+        <a class="app-catalog__store" href="{{ $pdf | relURL }}">Download the illustrated PDF ↓</a>
+        <a href="{{ "downloads/signalatlas/SHA256SUMS.txt" | relURL }}">Verify SHA-256</a>
+      </div>
+      <p class="app-catalog__note">3-page PDF · {{ lang.FormatNumber 0 .Size }} bytes</p>
+      {{ end }}
+      <p class="app-catalog__note">Native SwiftUI screenshots with synthetic data. Select an image to see it at full size.</p>
+    </div>
+  </header>
+  {{ range $i, $step := .Params.steps }}
+  {{ $image := printf "downloads/signalatlas/workbench/%s" .image }}
+  {{ $size := images.Config (printf "static/%s" $image) }}
+  <section id="{{ .key }}" class="atlas-product__section" style="scroll-margin-top:6rem" aria-labelledby="step-{{ .key }}">
+    <div>
+      <p class="product-kicker">Step {{ add $i 1 }} / {{ len $.Params.steps }}</p>
+      <h2 id="step-{{ .key }}">{{ .title }}</h2>
+      {{ range $index, $action := .actions }}
+      <p>{{ $action | markdownify }}</p>
+      {{ if and (eq $step.key "ready") (eq $index 0) }}
+      {{ $tools := "downloads/signalatlas/workbench/workbench-tools.png" | relURL }}
+      <figure class="mt-4">
+        <a href="{{ $tools }}"><img src="{{ $tools }}" width="303" height="60" style="max-width:303px" alt="Mac toolbar with Network tools on the left and Speed test… on the right"></a>
+        <figcaption>The Workbench toolbar opens the test directly with Speed test…</figcaption>
+      </figure>
+      {{ end }}
+      {{ end }}
+    </div>
+    <figure>
+      <a href="{{ $image | relURL }}"><img src="{{ $image | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async"></a>
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+  </section>
+  {{ end }}
+  <section id="privacy" class="plist-product__privacy">
+    <h2>What leaves the Mac?</h2>
+    <p>Only <strong>Run speed test</strong> starts the transfer. The macOS tool exchanges test data with an Internet service that can see your public IP address. The speed test sends no survey records or results to an AI model.</p>
+    <p>Workbench keeps the latest result in memory. Starting a new test, refreshing a changed path or quitting the app clears it.</p>
+    <p><a href="{{ "products/signalatlas/" | relURL }}#support">SignalAtlas support</a> · <a href="{{ "products/signalatlas/manual/" | relURL }}">App Store edition manual</a> · <a href="{{ "products/rob-viper/guide/" | relURL }}#test-internet-speed">Speed test in ROB Viper</a></p>
+  </section>
+</main>
+{{ end }}

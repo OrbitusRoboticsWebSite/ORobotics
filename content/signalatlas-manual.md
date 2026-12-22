@@ -11,6 +11,8 @@ This HTML edition provides selectable text and semantic headings. The 14-page PD
 
 Version 1.0 - November 2026
 
+Using **SignalAtlas Workbench** on Mac? [Read the illustrated speed test supplement](/products/signalatlas/workbench/). In that separate development preview, choose **Speed test…** in the toolbar or **Network tools → Speed test**. This manual covers the App Store edition and its GPS companion.
+
 ## Start here
 
 Record what your Mac can observe, keep the evidence, and understand what the measurements mean.
@@ -307,7 +309,7 @@ RSSI is received signal strength in dBm. SSID is a Wi-Fi network name. BSSID ide
 
 ### Get help
 
-Visit https://www.orbitusrobotics.com/products/signalatlas/ or email orbitus@orbitusrobotics.com. Include the app version, macOS/iOS version, acquisition mode, permission status and steps to reproduce. Send a screenshot with private identifiers, coordinates and pairing codes removed. Do not send full real survey files unless support specifically needs them and you choose to share them.
+Visit [SignalAtlas support](/products/signalatlas/#support) or email [Orbitus Robotics](mailto:orbitus@orbitusrobotics.com). Include the app version, macOS/iOS version, acquisition mode, permission status and steps to reproduce. Send a screenshot with private identifiers, coordinates and pairing codes removed. Do not send full real survey files unless support specifically needs them and you choose to share them.
 
 ### About this guide
 

@@ -98,5 +98,21 @@
   "51-policy-restored.png": [
     660,
     327
+  ],
+  "52-speed-ready.png": [
+    640,
+    459
+  ],
+  "53-speed-result.png": [
+    640,
+    462
+  ],
+  "54-speed-incomplete.png": [
+    640,
+    495
+  ],
+  "55-speed-header.png": [
+    1120,
+    85
   ]
 }

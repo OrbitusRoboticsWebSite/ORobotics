@@ -1,19 +1,31 @@
 ---
 title: "ROB Viper user manual and RedAgent guide"
 url: "/products/rob-viper/guide/"
-description: "Check automatic recovery after a saved policy access error, verify that Viper records events, set up spoken network alerts and investigate Wi-Fi problems."
+description: "Test Internet speed on this Mac, read partial results, set up spoken outage alerts and verify event collection after a saved policy access error."
 draft: false
 ---
 
-Updated December 21, 2026 for **ROB Viper 0.8.1 (21)**. This development preview adds [automatic recovery after a policy read error](#recover-event-collection). For a Mac without a display, also set up [spoken network alerts](#hear-network-alerts). The public installer is pending.
+Updated December 22, 2026 for **ROB Viper 0.8.1 (22)**. Learn to [test Internet speed](#test-internet-speed), [check automatic recovery](#recover-event-collection) or [set up spoken network alerts](#hear-network-alerts). This is a development preview. The public installer is pending.
 
 [Open the illustrated walkthrough](/products/rob-viper/investigations/) for network monitoring, binary review, Codex sharing settings, device identity, investigation plans, recovery, interface-bound speed tests and Wi-Fi capture analysis.
 
-[Download the illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build21.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Build 19 manual (60 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+[Download the illustrated manual](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build22.pdf) · [Manual SHA-256](/downloads/rob-viper/manual/SHA256SUMS.txt) · [Manual and screenshot provenance](/downloads/rob-viper/manual/manifest.json) · [Validation record](/downloads/rob-viper/manual/validation.json) · [Build 21 manual (63 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build21.pdf) · [Build 19 manual (60 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1-build19.pdf) · [Earlier November 10 manual (35 pages)](/downloads/rob-viper/manual/ROB-Viper-User-Manual-0.8.1.pdf) · [Security Operations Handbook, PDF and EPUB](/books/rob-viper-security-operations/)
+
+## Test Internet speed
+
+**Wait until meetings and calls finish.** This test can transfer substantial data and slow other devices. Opening the panel and checking the interface use no speed test traffic. Network watch never runs the test automatically.
+
+1. Press **Command–Shift–N** to open **Network Control…**. Click **Speed test…** in the header, which stays visible on **Local network**. You can also use [**Preferences… → Network watch → Speed test…**](/products/rob-viper/investigations/#network-watch).
+2. [Check the interface beside **This Mac**](/products/rob-viper/investigations/#speed-ready). Viper uses the Mac’s default active IPv4 interface. If you see **No active path** or the wrong interface, check the Mac’s network connection and click **Refresh path**. A device selected in Local network is never the target.
+3. Click **Run speed test** once you’re ready. Apple’s `networkQuality` measures download and upload in sequence for up to 20 seconds plus setup. Choose **Cancel** to stop early. A canceled test leaves no new measurement.
+4. [Read the result](/products/rob-viper/investigations/#speed-result). **Download** and **Upload** show megabits per second (Mbps). **Idle latency** measures round-trip time in milliseconds (ms) before the transfer. Check the time next to **Completed**.
+5. [Investigate an **Incomplete** result](/products/rob-viper/investigations/#speed-incomplete). A dash means a reading was unavailable. Never count it as zero. If the connection changes or the interface cannot be confirmed, Viper discards the result. Check the connection and refresh the path before retrying.
+
+The result describes this Mac’s Internet connection at that time. It cannot establish another device’s speed, local transfer capacity or the cause of a slowdown. [Review what the test sends and keeps](/products/rob-viper/privacy/#internet-speed-test). For the same panel in a different Mac app, see the [SignalAtlas Workbench preview](/products/signalatlas/workbench/).
 
 ## Recover event collection
 
-Open **ROB Viper → Preferences… → Current status**. Check that the installed **System extension** matches build 21. If offered, choose **Update extension** and follow the macOS prompts. The extension handles retries on the Mac, even when you close the app.
+Open **ROB Viper → Preferences… → Current status**. Check that the installed **System extension** matches your app build. If offered, choose **Update extension** and follow the macOS prompts. The extension handles retries on the Mac, even when you close the app.
 
 1. [Recognize a pending retry](/products/rob-viper/investigations/#policy-waiting). If the extension cannot read its saved policy at startup because access was denied, **Event collection** shows **Stopped** with **Automatic retry scheduled**. The interval increases after each failed attempt from 5 seconds to 15, 30, 60 and 120 seconds, then stays at 300 seconds while access remains denied. **Check blocked by saved policy** means Viper has yet to verify Full Disk Access.
 2. [Wait, cancel or retry now](/products/rob-viper/investigations/#policy-stopped). Leave the Mac awake for automatic recovery. Choose **Cancel retry** to stop retries for this service session where management allows. **Start monitoring** tries the saved policy immediately. A missing file after a read error, invalid rules or unsafe file permissions need attention. Preserve the rules and contact your administrator if access stays blocked.
@@ -40,6 +52,7 @@ The workflows below describe earlier scanner and inventory features. Use the cur
 
 - **Tool updates at launch:** Viper compares ClamAV, Trivy and YARA-X with Homebrew stable versions and package revisions. **Review tool updates** opens Threat Center → **Tools & databases**. **Check for updates** repeats the check. Upgrades remain manual; **Refresh databases** updates detection data separately. Unavailable checks do not mean current.
 - **Background schedules:** the per-user scan agent runs saved schedules after Viper and its menu helper close. The Mac must be awake and the account logged in. Check registration, Login Items approval, heartbeat and the last completed report. Manual remains the default.
+- **Build 22** adds a [manual Internet speed test](#test-internet-speed) to Network Control and Network watch.
 - **Build 21** adds automatic retries for denied access to saved rules at startup. [See the recovery walkthrough](/products/rob-viper/investigations/#policy-waiting).
 - **Platform CVE library:** Command-Shift-V opens macOS, Linux and Windows records. Select 7, 30 or 90 days of modified records, distribution/release groups, reported-version text, severity and source filters.
 - **Affected-product index:** search names, vendors, packages and aliases. Inspect reported ranges, mapped/unmapped coverage and original CVEs; export the selected scope or prepare a pinned RedAgent test.

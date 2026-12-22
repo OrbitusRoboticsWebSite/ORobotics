@@ -1,0 +1,5 @@
+ec6b1fb807ec754dfb132b0caa9579e83a7af074c07b61b0837c075266e8f08f  SignalAtlas-Workbench-Speed-Test-0.5.1.pdf
+a7abd40dc84f021cbf3842e7c84d6483d0bec27359ea6c130e0374665158a9dd  workbench/workbench-52-speed-ready.png
+ab7fe1899fe15362b752aa888e596e3eb88e36525692074be1de55570d8ba0e2  workbench/workbench-53-speed-result.png
+cae23edb3513d2456469ee439ea862d795c58dad2278fcce4fbb1deff399a642  workbench/workbench-54-speed-incomplete.png
+4c7ed8069ef1ef800cfb8d8922c1d94a22219945af8169050b626e272f9fe7fd  workbench/workbench-tools.png

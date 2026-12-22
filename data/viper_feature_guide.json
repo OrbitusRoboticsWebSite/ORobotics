@@ -1,15 +1,15 @@
 {
-  "edition": "0.8.1 (21)",
-  "date": "2026-12-21",
-  "source_commit": "Viper 0.8.1 build 21 development preview, PolicyRecoveryPanelTests. Network watch uses Viper 7a74636 and Cerebro 62fa59e. Earlier workflows use SignalAtlas 041182c and Viper 821dda4.",
-  "capture_notes": "The December 21 Viper and Cerebro panels show native controls with synthetic policy and network states. November 19 Viper panels use synthetic collectors and illustrative binary decisions. December 7 RedAgent views use documentation addresses and synthetic packet captures. Creating these images required no live outage, speed test, policy change or model request.",
+  "edition": "0.8.1 (22)",
+  "date": "2026-12-22",
+  "source_commit": "Viper 0.8.1 build 22 development preview, SpeedTestPanelTests and NetworkWatchTests. Earlier panels use Viper 050c8c6 and 821dda4, Cerebro 62fa59e and SignalAtlas 041182c.",
+  "capture_notes": "December 22 Viper screenshots use native views with synthetic speed and network data. December 21 policy and Cerebro examples are synthetic. December 7 RedAgent views use documentation addresses and synthetic captures. November 19 examples use synthetic collectors and illustrative binary decisions. No live outage, speed test, policy change or model request was needed.",
   "sections": [
     {
       "key": "network-watch",
       "title": "Hear connectivity changes on the Mac",
       "image": "45-network-watch.png",
-      "alt": "Native ROB Viper Network watch preferences with monitoring, confirmation and speech choices shown using a synthetic connected state.",
-      "caption": "ROB Viper development preview, December 21, 2026. The network state in this native preferences panel is synthetic.",
+      "alt": "ROB Viper Network watch with a synthetic Online status, the Speed test… button at top right, confirmation settings and speech options.",
+      "caption": "Native Viper preferences, December 22, 2026. Online is synthetic. Speed test… opens a separate panel without starting a test.",
       "intro": "Open ROB Viper > Preferences… > Network watch. Use the Mac’s speakers to hear alerts while the display is off.",
       "steps": [
         [
@@ -25,7 +25,7 @@
           "Turn on Speak status changes. Select Outages and Recovery, then choose Test voice. If Voice test finished appears but you hear nothing, check the Mac’s audio output and volume."
         ]
       ],
-      "outcome": "The signed-in user’s Viper agent keeps checking while the Mac is awake, including after the app windows close. Speech uses the local macOS voice. A working audio path is essential. Monitoring is opt-in.",
+      "outcome": "When enabled, the signed-in user’s agent checks connectivity while the Mac is awake, even after Viper’s windows close. Speech uses the Mac’s audio output. The agent never starts a speed test automatically.",
       "crop": null
     },
     {
@@ -33,7 +33,7 @@
       "title": "Interpret a network warning",
       "image": "46-network-failure.png",
       "alt": "Native ROB Viper Network watch panel with a synthetic outage and separate local and public probe results.",
-      "caption": "Native Viper panel captured December 21, 2026. The failure and displayed December 22 timestamp are synthetic.",
+      "caption": "Native Viper preferences, December 22, 2026. The failed public checks and timestamps are synthetic.",
       "intro": "Read the interface and individual checks before acting. They describe the Mac’s current default IPv4 path.",
       "steps": [
         [
@@ -57,7 +57,7 @@
       "title": "Verify recovery and find gaps",
       "image": "47-network-recovery.png",
       "alt": "Native ROB Viper Network watch panel displaying a synthetic recovery and the Show history in Finder button.",
-      "caption": "Native Viper panel captured December 21, 2026. The recovery, elapsed time and December 22 entries are synthetic.",
+      "caption": "Native Viper preferences, December 22, 2026. The recovery, elapsed time and history entries are synthetic.",
       "intro": "Keep the agent enabled through a disruption. Compare the saved times with observations from other clients.",
       "steps": [
         [
@@ -108,7 +108,7 @@
       "steps": [
         [
           "Inspect a file safely",
-          "Choose Analyze binary\u2026 and select a regular executable. Viper snapshots and hashes it, collects bounded static evidence and disassembly, and uses available scanners. The specimen is not launched."
+          "Choose Analyze binary… and select a regular executable. Viper snapshots and hashes it, collects bounded static evidence and disassembly, and uses available scanners. The specimen is not launched."
         ],
         [
           "Check automatic coverage",
@@ -152,7 +152,7 @@
       "steps": [
         [
           "Save the authorized layout",
-          "Enter one or two private IPv4 subnets from your router configuration, with names and optional router addresses. Use Mac\u2019s network here fills the observed local network. Select Save layout. Bridge/AP layouts usually need one subnet; leave the other empty."
+          "Enter one or two private IPv4 subnets from your router configuration, with names and optional router addresses. Use Mac’s network here fills the observed local network. Select Save layout. Bridge/AP layouts usually need one subnet; leave the other empty."
         ],
         [
           "Discover a bounded scope",
@@ -183,7 +183,7 @@
         ],
         [
           "Add a useful local name",
-          "Choose Set device name\u2026, enter a label, then Save name. Use discovered name removes your override. The discovered name and evidence remain available."
+          "Choose Set device name…, enter a label, then Save name. Use discovered name removes your override. The discovered name and evidence remain available."
         ],
         [
           "Review identity changes",
@@ -205,7 +205,7 @@
         ],
         [
           "Bound workers and history",
-          "Choose one to four concurrent workers and a 15-minute, one-hour, six-hour or 24-hour evidence window. Worker concurrency is separate from the scanner\u2019s bounded host probes."
+          "Choose one to four concurrent workers and a 15-minute, one-hour, six-hour or 24-hour evidence window. Worker concurrency is separate from the scanner’s bounded host probes."
         ],
         [
           "Choose saved or fresh evidence",
@@ -330,11 +330,11 @@
         ],
         [
           "Open the citation",
-          "Select the artifact/record citation under a finding. Viper verifies the retained artifact\u2019s SHA-256 and opens the source evidence. Use the cited record ID to locate the supporting observation."
+          "Select the artifact/record citation under a finding. Viper verifies the retained artifact’s SHA-256 and opens the source evidence. Use the cited record ID to locate the supporting observation."
         ],
         [
           "Check the report revision",
-          "Current report means the report matches the case\u2019s plan and evidence revision. It does not mean every collector succeeded. Always read Coverage and limitations."
+          "Current report means the report matches the case’s plan and evidence revision. It does not mean every collector succeeded. Always read Coverage and limitations."
         ]
       ],
       "outcome": "The synthetic example exposes SMB/RDP on a training IP. Viper has not exploited the service, logged into the device or changed its configuration.",
@@ -352,7 +352,7 @@
         ],
         [
           "Export the current case",
-          "Choose Export\u2026 and a private destination. The JSON bundle includes the report, graph, citations and exact retained source bytes. Source bytes are encoded in the bundle; keep the complete file."
+          "Choose Export… and a private destination. The JSON bundle includes the report, graph, citations and exact retained source bytes. Source bytes are encoded in the bundle; keep the complete file."
         ],
         [
           "Review before sharing",
@@ -437,7 +437,7 @@
       "key": "defensive-detections",
       "title": "Understand the detection catalog",
       "image": "39-detection-catalog.png",
-      "intro": "Select Detections to read each rule\u2019s required telemetry, condition and limitations.",
+      "intro": "Select Detections to read each rule’s required telemetry, condition and limitations.",
       "steps": [
         [
           "Use supported native leads",
@@ -566,7 +566,7 @@
       "steps": [
         [
           "Check the extension",
-          "Check that the installed endpoint extension matches build 21. The extension retries a denied saved-policy read even with Viper’s window closed."
+          "Use the matching endpoint extension for your Viper build. Starting with build 21, it retries a denied saved-policy read even when the Viper window is closed."
         ],
         [
           "Read the interval",
@@ -626,6 +626,81 @@
         ]
       ],
       "outcome": "New events confirm current coverage. Recovery cannot recreate events missed during the gap. The example shows an illustrative count. Your active policy and subscriptions determine what you see.",
+      "crop": null
+    },
+    {
+      "key": "speed-ready",
+      "title": "Run an Internet speed test",
+      "image": "52-speed-ready.png",
+      "alt": "Synthetic Internet speed test panel for en0 with empty metrics, Refresh path, a meeting warning and Run speed test.",
+      "caption": "Viper development build 22, December 22, 2026. The native panel shows a synthetic interface. Opening it sends no test traffic.",
+      "intro": "Open Network Control… with Command-Shift-N. Choose Speed test… in the header beside Local network, including when that tab is open.",
+      "steps": [
+        [
+          "Check the connection",
+          "You can also choose Speed test… in Preferences… > Network watch. Check the interface beside This Mac. After switching networks, choose Refresh path."
+        ],
+        [
+          "Wait for a quiet moment",
+          "Finish calls and meetings first. The test can use substantial data, slow other devices and interrupt calls. It never runs automatically."
+        ],
+        [
+          "Start or stop",
+          "Choose Run speed test. Apple’s networkQuality tests download and upload in sequence for up to 20 seconds plus setup. Choose Cancel to stop."
+        ]
+      ],
+      "outcome": "This measures the Mac’s default IPv4 path to the Internet. No iPerf server or second computer is required. The same panel is in SignalAtlas Workbench 0.5.1 (5) for Mac under Network tools > Speed test. Both are development builds.",
+      "crop": null,
+      "header_image": "55-speed-header.png",
+      "header_caption": "Native Network Control header with a synthetic provider status. Choose Speed test… to the left of Local network.",
+      "header_alt": "Viper Network Control header showing Speed test… beside Local network and synthetic connection counters."
+    },
+    {
+      "key": "speed-result",
+      "title": "Read a completed measurement",
+      "image": "53-speed-result.png",
+      "alt": "Synthetic Completed result on en0 with 314.2 Mbps download, 76.3 Mbps upload and 18.6 ms idle latency.",
+      "caption": "Viper development build 22, December 22, 2026. The speeds, interface and timestamp are synthetic.",
+      "intro": "Check the interface and the time beside Completed. Compare readings from the same Mac, connection and location.",
+      "steps": [
+        [
+          "Compare both directions",
+          "Download measures data arriving at the Mac. Upload measures data leaving it. This example shows 314.2 Mbps down and 76.3 Mbps up."
+        ],
+        [
+          "Read idle latency",
+          "The example shows a round trip of 18.6 ms before heavy traffic. A dash means macOS did not report a usable value. Delays during a call can differ."
+        ],
+        [
+          "Record the context",
+          "Note the time, connection and values before choosing Done. Results stay in this app’s memory. Quitting, starting a new run or refreshing a changed path clears them."
+        ]
+      ],
+      "outcome": "This result describes one Internet test on this Mac. It cannot establish another device’s speed, local network capacity or the cause of an earlier outage. Compare Network watch history with the time of the interruption.",
+      "crop": null
+    },
+    {
+      "key": "speed-incomplete",
+      "title": "Handle a missing measurement",
+      "image": "54-speed-incomplete.png",
+      "alt": "Synthetic Incomplete result on en0 with a download value, a dash for upload, idle latency and a warning about the missing upload.",
+      "caption": "Viper development build 22, December 22, 2026. The missing upload is a synthetic example.",
+      "intro": "Read the warning before repeating the test. A missing measurement does not mean the connection ran at zero Mbps.",
+      "steps": [
+        [
+          "Check what succeeded",
+          "Incomplete means only one direction returned a usable speed. Here the Mac measured download, but macOS supplied no valid upload speed."
+        ],
+        [
+          "Verify the active path",
+          "For No active path, reconnect the Mac and choose Refresh path. If the route changed during the run, the app discards the result."
+        ],
+        [
+          "Try once more",
+          "Wait for a stable connection and a break in calls. Verify the interface, then choose Run speed test. A canceled or failed test saves no new measurement."
+        ]
+      ],
+      "outcome": "If attempts keep failing, note the exact message and time. Compare the gateway and public checks in Network watch. Repeated failures alone cannot identify a router, provider, Wi-Fi fault or attack.",
       "crop": null
     }
   ]

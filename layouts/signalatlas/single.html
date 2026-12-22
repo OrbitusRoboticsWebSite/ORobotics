@@ -34,6 +34,20 @@
     <div><p class="product-kicker">Release 1.0 highlights</p><h2>A complete survey workspace.</h2><ul><li>Four connected views, filters, a watchlist and saved sessions.</li><li>Explicit distinction between cached readings and fresh observations.</li><li>Receiver-location provenance and optional secure GPS pairing.</li><li>JSON, CSV and GeoJSON exports, plus the bundled illustrated manual.</li></ul></div>
     <figure>{{ $history := (resources.Get "images/products/signalatlas/history.png").Resize "1280x webp q85" }}<img src="{{ $history.RelPermalink }}" width="{{ $history.Width }}" height="{{ $history.Height }}" alt="SignalAtlas History view with timestamp, radio, RSSI, channel, identity and receiver-location columns for a synthetic survey" loading="lazy" decoding="async"><figcaption>History keeps the radio reading and location source visible together.</figcaption></figure>
   </section>
+  <section id="workbench" class="atlas-product__section" aria-labelledby="workbench-title">
+    <div>
+      <p class="product-kicker">Separate Mac preview · December 22, 2026</p>
+      <h2 id="workbench-title">Test Internet speed in SignalAtlas Workbench.</h2>
+      <p>Workbench 0.5.1 (5) adds <strong>Speed test…</strong> in the toolbar and a <strong>Speed test</strong> tab in <strong>Network tools</strong>. Check the interface, then measure download, upload and idle latency. Wait until calls finish because the test can slow other devices.</p>
+      <p>The Workbench preview is separate from the SignalAtlas App Store edition and GPS companion.</p>
+      <div class="app-catalog__actions"><a class="app-catalog__store" href="{{ "products/signalatlas/workbench/" | relURL }}">Read the speed test guide →</a></div>
+    </div>
+    <figure>
+      {{ $ready := "downloads/signalatlas/workbench/workbench-52-speed-ready.png" | relURL }}
+      <a href="{{ $ready }}"><img src="{{ $ready }}" width="640" height="459" alt="SignalAtlas Workbench Internet speed test panel with Refresh path, a meeting warning and Run speed test" loading="lazy" decoding="async"></a>
+      <figcaption>Native Workbench preview with a synthetic interface. Opening the panel sends no speed test traffic.</figcaption>
+    </figure>
+  </section>
   <section id="support" class="plist-product__privacy"><h2>Start with a clear reading.</h2><p>macOS controls radio scanning and may withhold Wi-Fi names or identifiers. SignalAtlas does not join networks or capture their traffic. Missing or stale location fixes are kept distinct from valid receiver positions.</p><p>For help, read the <a href="{{ "products/signalatlas/manual/" | relURL }}">manual and troubleshooting guide</a> or <a href="{{ "contact/" | relURL }}">contact Orbitus Robotics</a>. Include your app version, macOS or iOS version, and the steps that caused the issue. Keep pairing secrets and private survey data out of support messages.</p><p>No developer telemetry, advertising or tracking. Apple basemap services use the network. Read the <a href="{{ "products/signalatlas/privacy/" | relURL }}">SignalAtlas privacy policy</a>.</p><a class="app-catalog__details" href="{{ "products/" | relURL }}">Explore all Orbitus products →</a></section>
 </main>
 {{ end }}
