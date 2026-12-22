@@ -1,21 +1,19 @@
 {
-  "pages": 60,
-  "native_screenshots": 47,
-  "bookmarks": 60,
-  "contents_links": 58,
+  "pages": 63,
+  "native_screenshots": 50,
+  "bookmarks": 63,
+  "contents_links": 61,
   "external_links": 8,
   "text_bounds": "passed",
   "layout_overlap": "passed",
   "source_hashes": "passed",
-  "pdf_sha256": "49ed5abe5ed18b0a688d71f13d70707fda8e85ba520583121fd00b2af6475427",
-  "pdf_bytes": 5025170,
-  "visual_review": "All 60 pages rendered with Poppler at a 1500-pixel long edge and inspected. The final render preserved 56 previously inspected pages byte for byte. Pages 18-21 were rechecked after excluding historical local paths. Pages 37-40 and their four original synthetic panels were reviewed for legibility and completeness. No clipping, overlap or broken images observed.",
+  "pdf_sha256": "20c0523aef54629ea042f91c05df81421996ca5d36a0641280998c4d2f39e308",
+  "pdf_bytes": 5154411,
+  "visual_review": "Rendered all 63 pages at 1500 px with Poppler and reviewed seven contact sheets. Also inspected the original three synthetic policy panels and enlarged pages 36 and 60–62 for readability, clipping and overlap. No missing content or layout issues observed.",
   "network_watch": {
     "edition": "2026-12-21",
     "offline_probe_tests_passed": 13,
-    "synthetic_panels": 4,
-    "illustrated_workflows": 23,
-    "unique_feature_images": 22
+    "synthetic_panels": 4
   },
   "focused_swift_tests": {
     "executed": 44,
@@ -31,5 +29,16 @@
     "failures": 0,
     "source_commit": "SignalAtlas 041182c"
   },
-  "capture_generator": "Viper SwiftUI panels show synthetic online, outage and recovery records. The Cerebro AppKit view shows a synthetic stale report. Earlier RedAgent views use TEST-NET fields and generated captures. The screenshots required no live outage, speed test, specimen execution or model request."
+  "capture_generator": "PolicyRecoveryPanelTests renders the actual Preferences views with simulated waiting, stopped and restored states. Viper SwiftUI panels show synthetic online, outage and recovery records. The Cerebro AppKit view shows a synthetic stale report. Earlier RedAgent views use TEST-NET fields and generated captures. The screenshots required no live outage, speed test, specimen execution or model request.",
+  "policy_recovery": {
+    "edition": "2026-12-21",
+    "synthetic_panels": 3,
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "illustrated_workflows": 26,
+    "unique_feature_images": 25
+  }
 }

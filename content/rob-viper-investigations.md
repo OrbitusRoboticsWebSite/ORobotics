@@ -2,7 +2,7 @@
 title: "ROB Viper and RedAgent evidence walkthrough"
 url: "/products/rob-viper/investigations/"
 type: "viper-walkthrough"
-description: "Set up spoken network alerts, review connection history and follow illustrated ROB Viper and RedAgent workflows for investigating network problems."
+description: "Follow illustrated ROB Viper and RedAgent workflows to restore event collection, check saved policy access, set up spoken alerts and investigate network problems."
 draft: false
 ---
 

@@ -39,6 +39,10 @@ The CVE library retrieves public records from NVD and official CVE publisher dat
 
 Prepare RedAgent test exports a local plan, a SHA-256-pinned application index and instructions. Preparation does not inspect a host. A compatible RedAgent collector runs locally on the explicitly named computer and retains installed metadata, candidate CVEs, coverage gaps and integrity receipts in a private case folder. It does not upload that inventory, execute inventoried apps, run CVE tests or deploy patches. Software names, versions, hostnames and paths may be sensitive; review exports before sharing. A name match needs product/version review, and No index match is not a safety verdict.
 
+## Saved policy access
+
+In development build 21, the Endpoint Security extension retries a startup read of the saved execution policy when macOS denies access. Retries run locally without uploading the policy or contacting a model. They do not grant Full Disk Access, loosen permissions or replace unreadable rules with defaults. Managed policies still apply. Check [event collection and local logging](/products/rob-viper/guide/#recover-event-collection) separately from network alerts.
+
 ## Network alert privacy
 
 In the December 21, 2026 development build, ROB Viper’s per-user background agent checks the Mac’s default IPv4 path while the user is signed in and the Mac is awake. It can continue with the main Viper window and Cerebro closed. Configure [spoken network alerts](/products/rob-viper/guide/#hear-network-alerts) in Viper. Nearby people can hear any announcements.

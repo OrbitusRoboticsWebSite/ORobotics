@@ -86,5 +86,17 @@
   "48-cerebro-viper.png": [
     840,
     380
+  ],
+  "49-policy-waiting.png": [
+    660,
+    393
+  ],
+  "50-policy-stopped.png": [
+    660,
+    343
+  ],
+  "51-policy-restored.png": [
+    660,
+    327
   ]
 }

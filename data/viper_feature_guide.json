@@ -1,8 +1,8 @@
 {
-  "edition": "0.8.1 (19)",
+  "edition": "0.8.1 (21)",
   "date": "2026-12-21",
-  "source_commit": "Viper 7a74636 and Cerebro 62fa59e. Earlier workflows use SignalAtlas 041182c and Viper 821dda4.",
-  "capture_notes": "The December 21 Viper and Cerebro panels show native SwiftUI and AppKit controls with synthetic network states. November 19 Viper panels use synthetic collectors and illustrative binary decisions. The December 7 RedAgent views use documentation addresses and synthetic packet captures. Producing these images required no live outage, speed test, policy change or model request.",
+  "source_commit": "Viper 0.8.1 build 21 development preview, PolicyRecoveryPanelTests. Network watch uses Viper 7a74636 and Cerebro 62fa59e. Earlier workflows use SignalAtlas 041182c and Viper 821dda4.",
+  "capture_notes": "The December 21 Viper and Cerebro panels show native controls with synthetic policy and network states. November 19 Viper panels use synthetic collectors and illustrative binary decisions. December 7 RedAgent views use documentation addresses and synthetic packet captures. Creating these images required no live outage, speed test, policy change or model request.",
   "sections": [
     {
       "key": "network-watch",
@@ -554,6 +554,78 @@
         ]
       ],
       "outcome": "No teardown observed is meaningful only inside demonstrated capture coverage. Passive capture still cannot rule out RF interference or jamming, and an Ethernet failure cannot be explained solely by Wi-Fi teardown frames.",
+      "crop": null
+    },
+    {
+      "key": "policy-waiting",
+      "title": "Recognize an automatic policy retry",
+      "image": "49-policy-waiting.png",
+      "alt": "Synthetic Current status rows show a connected extension, stopped collection, a 15 s retry interval, Cancel retry and Start monitoring.",
+      "caption": "ROB Viper 0.8.1 build 21 development preview, December 21, 2026. Native SwiftUI status rows show a synthetic example.",
+      "intro": "Open ROB Viper > Preferences… > Current status. Look under Event collection for Automatic retry scheduled.",
+      "steps": [
+        [
+          "Check the extension",
+          "Check that the installed endpoint extension matches build 21. The extension retries a denied saved-policy read even with Viper’s window closed."
+        ],
+        [
+          "Read the interval",
+          "Retries wait 5, 15, 30, 60 and 120 seconds, then 300 seconds between attempts while access is denied. The displayed interval is the delay for this attempt."
+        ],
+        [
+          "Leave the rules intact",
+          "Check blocked by saved policy means the extension could not yet test Full Disk Access. Leave the saved rules and permission switches in place."
+        ]
+      ],
+      "outcome": "While Event collection shows Stopped, new launches go unrecorded by this service. The separate Network watch can keep running. The retry runs locally without sending your policy to a model.",
+      "crop": null
+    },
+    {
+      "key": "policy-stopped",
+      "title": "Pause retries or try again now",
+      "image": "50-policy-stopped.png",
+      "alt": "Synthetic Current status rows after Cancel retry show Event collection Stopped, a cancellation notice and Start monitoring.",
+      "caption": "ROB Viper 0.8.1 build 21 development preview, December 21, 2026. Native SwiftUI status rows show a synthetic example.",
+      "intro": "Use Cancel retry if you want collection to remain stopped during this service session. This example shows the result.",
+      "steps": [
+        [
+          "Cancel a pending retry",
+          "Choose Cancel retry under Event collection. Confirm that the scheduled interval disappears and the cancellation message appears."
+        ],
+        [
+          "Retry immediately",
+          "Choose Start monitoring to try reading the saved rules now. You can do this during the wait or after canceling. Recovery can resume the saved mode, including enforcement."
+        ],
+        [
+          "Investigate other failures",
+          "If the file goes missing after a failed read, is invalid or fails safety checks, restore a trusted copy with your administrator. Avoid deleting rules or widening file permissions."
+        ]
+      ],
+      "outcome": "After cancellation the extension waits for a new start request during this session. If the extension restarts, its normal startup routine runs again. An unresolved policy error still requires attention.",
+      "crop": null
+    },
+    {
+      "key": "policy-restored",
+      "title": "Confirm that logging has resumed",
+      "image": "51-policy-restored.png",
+      "alt": "Synthetic Current status rows show Verified by active client, Collecting in Audit mode and Writing events with 143 logged, zero drops and zero failures.",
+      "caption": "ROB Viper 0.8.1 build 21 development preview, December 21, 2026. Native SwiftUI status rows show a synthetic example.",
+      "intro": "After recovery, check three separate indicators in Preferences… > Current status. A connection alone cannot establish coverage.",
+      "steps": [
+        [
+          "Verify access",
+          "Look for Verified by active client beside Full Disk Access. If macOS requires approval, use Open Full Disk Access and follow the prompt for ROB Endpoint Monitor Extension."
+        ],
+        [
+          "Confirm collection",
+          "Check for Collecting and verify the expected mode. Audit records how a rule would act while allowing launches. Stop monitoring stops active collection."
+        ],
+        [
+          "Check the event count",
+          "Look for Writing events under Local logging. When an event you subscribe to occurs, confirm that the logged count increases. Check queue drops and write failures too."
+        ]
+      ],
+      "outcome": "New events confirm current coverage. Recovery cannot recreate events missed during the gap. The example shows an illustrative count. Your active policy and subscriptions determine what you see.",
       "crop": null
     }
   ]

@@ -926,6 +926,11 @@ async function main() {
 
   const publicFiles = await walk(publicRoot, "published site");
   let publicBytes = 0;
+  // Retain the build 19 download for existing links. Only the additional
+  // illustrated build 21 PDF has this separate budget, including its images.
+  const viperManual = path.join(publicRoot, "downloads", "rob-viper", "manual", "ROB-Viper-User-Manual-0.8.1-build21.pdf");
+  const viperManualBytes = (await stat(viperManual)).size;
+  expect(viperManualBytes > 0 && viperManualBytes <= 5 * 1024 * 1024, "Viper build 21 manual must be present and within 5 MiB");
   let libertyGuideBytes = 0;
   let cerebroGuideBytes = 0;
   let visitorIllustrationBytes = 0;
@@ -963,13 +968,13 @@ async function main() {
   expect(libertyGuideBytes <= 128 * 1024, "Liberty Island guide and screenshots exceed 128 KiB");
   expect(
     // Includes the gallery archive, recycling videos, and three 2026 clips loaded on demand.
-    // Preserve prior releases, including signed bridge aliases and both illustrated Viper manual editions.
+    // Preserve prior releases, including signed bridge aliases and the illustrated Viper manual editions.
     // Includes the 42-second Droid Arena movie, editable presentation and standalone music sample.
     // The annual picker shell and its illustrated guide add up to 224 KiB. Photo editions stay in CloudKit.
     // The 55-page Viper manual revision and four full-resolution RedAgent workflow captures add about 2 MiB.
     // The five compressed Cerebro credit/permission figures and their operator guide add under 32 KiB.
-    publicBytes - libertyGuideBytes - cerebroGuideGrowth <= (507 * 1024 + 416) * 1024,
-    `Published site excluding the budgeted guide additions exceeds 507 MiB + 416 KiB: ${((publicBytes - libertyGuideBytes - cerebroGuideGrowth) / 1024 / 1024).toFixed(1)} MiB`,
+    publicBytes - libertyGuideBytes - cerebroGuideGrowth - viperManualBytes <= (507 * 1024 + 416) * 1024,
+    `Published site excluding the budgeted guide additions exceeds 507 MiB + 416 KiB: ${((publicBytes - libertyGuideBytes - cerebroGuideGrowth - viperManualBytes) / 1024 / 1024).toFixed(1)} MiB`,
   );
 
   const htmlFiles = publicFiles.filter((file) => path.extname(file).toLowerCase() === ".html");
